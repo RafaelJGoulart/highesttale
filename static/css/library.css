@@ -1,0 +1,1818 @@
+/* ==========================================================================
+   Highest Tale · library.css
+   A estante 3D: lombadas, capas, voo do livro, painel de pergaminho e mobile.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Página & cenário
+   -------------------------------------------------------------------------- */
+
+.library-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(8, 5, 4, 0.78) 0%, rgba(8, 5, 4, 0.28) 18%, rgba(8, 5, 4, 0) 38%, rgba(8, 5, 4, 0.58) 100%),
+    url("../images/textures/hall-backdrop.svg") center top / cover no-repeat,
+    #0b0705;
+
+  /* Céu e iluminação: valores iniciais = noite estrelada (também é o
+     fallback sem JavaScript). static/js/daytime.js sobrescreve tudo conforme
+     o horário local, antes do primeiro paint. */
+  --sky-top: #060b1c;
+  --sky-mid: #0c1832;
+  --sky-horizon: #1b2c4c;
+  --sky-bloom: #33528a;
+  --sky-bloom-opacity: 0.22;
+  --sky-stars: 0.95;
+  --cloud-color: #7d93c0;
+  --cloud-opacity: 0.12;
+  --hill-far: #0e1a34;
+  --hill-near: #070d1e;
+  --beam-color: #7fa6e0;
+  --beam-opacity: 0.05;
+  --sky-halo: #86a8e0;
+  --sky-halo-opacity: 0.26;
+  --sky-angle: 0deg;
+  --hall-warm: 0.06;
+  --hall-day: 0;
+  --hall-night: 0.5;
+  --hall-warm-tint: 0.03;
+  --hall-day-tint: 0;
+  --hall-cool-tint: 0.06;
+  --glow-warm: 0.94;
+  --glow-cool: 0.84;
+}
+
+/* --------------------------------------------------------------------------
+   Ciclo dia/noite · céu da rosácea, roda do dia e iluminação do salão
+
+   Camadas independentes, empilhadas dentro de .library-page:
+   0. hall-grade  penumbra e brilho sobre a parede (abaixo do céu)
+   1. hall-sky    arco gótico, céu dinâmico e roda do dia (daytime.svg)
+   2. stage       estante, livros e painel (conteúdo)
+   3. hall-tint   leve luz ambiente sobre todo o cenário
+   -------------------------------------------------------------------------- */
+
+.hall-grade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hall-grade::before,
+.hall-grade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.9s linear;
+}
+
+/* Luz que a janela derrama na parede: quente ao amanhecer/entardecer,
+   clara e neutra ao meio-dia, quase ausente à noite. */
+.hall-grade::before {
+  background:
+    radial-gradient(ellipse 32% 46% at 50% 34%, rgba(255, 190, 120, var(--hall-warm)) 0%, rgba(255, 190, 120, 0) 70%),
+    radial-gradient(ellipse 42% 52% at 50% 33%, rgba(236, 240, 234, var(--hall-day)) 0%, rgba(236, 240, 234, 0) 68%);
+  mix-blend-mode: screen;
+}
+
+/* Penumbra fria da noite e dos crepúsculos sobre o salão. */
+.hall-grade::after {
+  background:
+    radial-gradient(ellipse 78% 74% at 50% 36%, rgba(6, 10, 26, 0) 34%, rgba(6, 10, 26, var(--hall-night)) 100%),
+    linear-gradient(180deg, rgba(5, 9, 22, var(--hall-night)) 0%, rgba(8, 13, 30, calc(var(--hall-night) * 0.55)) 44%, rgba(5, 8, 18, var(--hall-night)) 100%);
+}
+
+.hall-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+
+/* Reproduz o mesmo enquadramento do hall-backdrop.svg no plano de fundo:
+   "cover" com o topo fixo (xMidYMin slice). */
+.sky-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100cqw, 160cqh);
+  aspect-ratio: 1600 / 1000;
+  transform: translateX(-50%);
+}
+
+.sky-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Óculo da rosácea: centro (800, 330) do viewBox 1600×1000, raio 142
+   (diâmetro 284 → 17.75% da largura do frame). Fica contido no arco de
+   pedra, com o céu visível ao redor e através do miolo vazado. */
+.sky-wheel {
+  position: absolute;
+  top: 33%;
+  left: 50%;
+  width: 17.75%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+/* Halo suave ao redor do óculo, na cor da luz do momento. O miolo
+   continua transparente para não lavar o céu visto através da roda. */
+.sky-wheel::before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 0 60%, var(--sky-halo) 72% 100%);
+  opacity: var(--sky-halo-opacity);
+  filter: blur(20px);
+}
+
+/* Aro de bronze que assenta a roda do dia no assento de pedra. */
+.sky-wheel::after {
+  content: "";
+  position: absolute;
+  inset: -2.6%;
+  border-radius: 50%;
+  border: 2px solid rgba(206, 166, 100, 0.55);
+  box-shadow:
+    inset 0 0 0 3px rgba(8, 6, 5, 0.55),
+    inset 0 0 22px rgba(3, 6, 14, 0.5),
+    0 0 0 3px rgba(20, 13, 8, 0.8),
+    0 10px 26px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.sky-wheel-rotor {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--sky-angle, 0deg));
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.library-page.is-sky-live .sky-wheel-rotor {
+  transition: transform 1.05s linear;
+}
+
+.library-page.is-sky-snap .sky-wheel-rotor {
+  transition: none !important;
+}
+
+/* daytime.svg tem 1216×1232; o círculo (centro 608,608 · raio 558) é
+   ampliado para preencher exatamente a caixa quadrada .sky-wheel. */
+.sky-wheel-rotor img {
+  position: absolute;
+  top: -4.48%;
+  left: -4.48%;
+  display: block;
+  width: 108.96%;
+  height: 110.39%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sky-star {
+  animation: skyTwinkle 4s ease-in-out infinite alternate;
+}
+
+.sky-cloud {
+  animation: skyDrift 72s ease-in-out infinite alternate;
+}
+
+.sky-cloud--a { animation-duration: 64s; }
+.sky-cloud--b { animation-duration: 84s; animation-direction: alternate-reverse; }
+.sky-cloud--c { animation-duration: 96s; animation-delay: -22s; }
+
+@keyframes skyTwinkle {
+  from { opacity: 0.2; }
+  to { opacity: 0.95; }
+}
+
+@keyframes skyDrift {
+  from { transform: translateX(-16px); }
+  to { transform: translateX(18px); }
+}
+
+/* Luz ambiente sobre o cenário inteiro (livros, estante e painel). */
+.hall-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 34%, rgba(255, 188, 122, var(--hall-warm-tint)) 0%, rgba(255, 188, 122, 0) 66%),
+    radial-gradient(ellipse 70% 64% at 50% 32%, rgba(238, 246, 255, var(--hall-day-tint)) 0%, rgba(238, 246, 255, 0) 64%),
+    linear-gradient(180deg, rgba(74, 108, 190, var(--hall-cool-tint)) 0%, rgba(44, 68, 132, calc(var(--hall-cool-tint) * 0.6)) 52%, rgba(24, 38, 88, var(--hall-cool-tint)) 100%);
+}
+
+.site-header {
+  position: relative;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  flex: none;
+  height: var(--header-h);
+  padding: 0 clamp(18px, 3.2vw, 56px);
+  background: linear-gradient(180deg, rgba(8, 5, 4, 0.94) 0%, rgba(12, 8, 6, 0.76) 72%, rgba(12, 8, 6, 0) 100%);
+  animation: headerIn 0.7s var(--ease-out) both;
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  right: clamp(18px, 3.2vw, 56px);
+  bottom: 10px;
+  left: clamp(18px, 3.2vw, 56px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 159, 92, 0.34) 18%, rgba(239, 217, 173, 0.5) 50%, rgba(201, 159, 92, 0.34) 82%, transparent);
+  pointer-events: none;
+}
+
+.site-header .brand {
+  flex: none;
+}
+
+.site-header .brand-name {
+  font-size: clamp(1.02rem, 1.45vw, 1.32rem);
+}
+
+.header-rule {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  min-width: 30px;
+  color: var(--gold-500);
+}
+
+.header-rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 159, 92, 0.48));
+}
+
+.header-rule span:last-child {
+  background: linear-gradient(90deg, rgba(201, 159, 92, 0.48), transparent);
+}
+
+.header-spark {
+  width: 11px;
+  height: 11px;
+  opacity: 0.8;
+}
+
+.header-motto {
+  flex: none;
+  color: rgba(239, 217, 173, 0.78);
+  font-size: 1.08rem;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  color: rgba(239, 217, 173, 0.62);
+  font-family: var(--font-display);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.meta-item .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--gold-400);
+}
+
+.meta-dot {
+  color: var(--gold-500);
+  font-size: 0.55rem;
+}
+
+.library-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 390px);
+  align-items: stretch;
+  gap: clamp(16px, 2.3vw, 38px);
+  flex: 1;
+  width: 100%;
+  max-width: 1720px;
+  min-height: calc(100svh - var(--header-h));
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3.2vw, 56px) clamp(18px, 2.4vw, 34px);
+}
+
+.stage-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stage-glow {
+  position: absolute;
+  width: min(58vw, 820px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.85;
+  transition: opacity 0.9s linear;
+}
+
+.stage-glow--left {
+  top: 6%;
+  left: -18%;
+  background: radial-gradient(circle, rgba(255, 156, 72, 0.14), transparent 64%);
+  opacity: var(--glow-warm, 0.85);
+}
+
+.stage-glow--right {
+  right: -14%;
+  bottom: 4%;
+  background: radial-gradient(circle, rgba(120, 170, 255, 0.08), transparent 64%);
+  opacity: var(--glow-cool, 0.85);
+}
+
+.dust {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 224, 166, 0.6);
+  box-shadow: 0 0 10px 2px rgba(255, 196, 110, 0.38);
+  opacity: 0;
+  animation: dustDrift 12s linear infinite;
+}
+
+.dust--1 { top: 34%; left: 12%; animation-delay: 0s; }
+.dust--2 { top: 62%; left: 28%; width: 3px; height: 3px; animation-delay: 2.4s; animation-duration: 15s; }
+.dust--3 { top: 22%; left: 46%; width: 2px; height: 2px; animation-delay: 5s; animation-duration: 10s; }
+.dust--4 { top: 48%; left: 67%; animation-delay: 1.2s; animation-duration: 14s; }
+.dust--5 { top: 70%; left: 82%; width: 3px; height: 3px; animation-delay: 7.2s; animation-duration: 16s; }
+.dust--6 { top: 28%; left: 91%; width: 2px; height: 2px; animation-delay: 4.2s; animation-duration: 11s; }
+
+@keyframes headerIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dustDrift {
+  0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.7); }
+  18% { opacity: 0.75; }
+  75% { opacity: 0.4; }
+  100% { opacity: 0; transform: translate3d(28px, -76px, 0) scale(1.1); }
+}
+
+/* --------------------------------------------------------------------------
+   Zona da estante & cena
+   -------------------------------------------------------------------------- */
+
+.shelf-zone {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.shelf-scene {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 610px;
+  --drag-x: 0px;
+  --drag-rot: 0deg;
+}
+
+.empty-alcove {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  z-index: 1;
+  width: min(82%, 540px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
+}
+
+/* Véu escuro e difuso atrás do texto de boas-vindas: mantém a leitura
+   estável mesmo quando o céu da rosácea está claro (meio-dia). */
+.empty-alcove::before {
+  content: "";
+  position: absolute;
+  inset: 6% -6% -16%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(7, 6, 12, 0.6) 0%, rgba(7, 6, 12, 0.32) 46%, rgba(7, 6, 12, 0) 72%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.empty-title {
+  margin-top: 4px;
+  color: rgba(247, 232, 196, 0.84);
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.65vw, 1.48rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  text-transform: uppercase;
+}
+
+.empty-text {
+  margin-top: 7px;
+  color: rgba(239, 217, 173, 0.62);
+  font-size: 1.03rem;
+  font-style: italic;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+
+.shelf-scene.has-selection .empty-alcove {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+/* --------------------------------------------------------------------------
+   Fileira de livros
+   -------------------------------------------------------------------------- */
+
+.shelf-row {
+  position: absolute;
+  bottom: 62px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(8px, 1vw, 14px);
+  transform: translateX(-50%);
+}
+
+.book-slot {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--book-thickness);
+  height: 420px;
+  z-index: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: z-index 0s;
+}
+
+/* Enquanto o livro está no ar, a vaga vazia na prateleira não recebe
+   cliques: só a capa (que tem pointer-events: auto) continua interativa. */
+.book-slot.is-selected {
+  z-index: 60;
+  cursor: default;
+  pointer-events: none;
+}
+
+.book-slot.is-returning {
+  z-index: 55;
+}
+
+/* Durante o morph da View Transitions, a capa do livro que abre (ou do livro
+   pré-selecionado ao voltar da leitura) é o elemento compartilhado. O nome é
+   temporário para nunca haver dois elementos com o mesmo view-transition-name. */
+.book-slot.is-vt-source {
+  z-index: 80;
+}
+
+.book-slot.is-vt-source .book-front,
+.book-slot.is-vt-target .book-front {
+  view-transition-name: book-cover;
+}
+
+.slot-shadow {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: calc(var(--book-thickness) * 1.3);
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.78), transparent 70%);
+  opacity: 0.8;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.book-slot.is-selected .slot-shadow {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.5);
+}
+
+/* --------------------------------------------------------------------------
+   O livro 3D
+   -------------------------------------------------------------------------- */
+
+.book {
+  --book-w: 300px;
+  --book-h: 420px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: var(--book-w);
+  height: var(--book-h);
+  margin-left: calc(var(--book-w) / -2);
+  transform-style: preserve-3d;
+  transform: perspective(2000px) translate3d(0, 0, 0) rotateY(90deg);
+  transition: transform 0.95s var(--ease-spring);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+.book-slot.is-selected .book {
+  transform: perspective(2000px)
+    translate3d(calc(var(--fly-x, 0px) + var(--drag-x, 0px)), var(--fly-y, 0px), 0)
+    rotateY(var(--drag-rot, 0deg))
+    scale(var(--fly-scale, 1.25));
+}
+
+/* Com GSAP, .book é controlado por transforms inline e nenhuma transição CSS
+   pode disputar a mesma propriedade. O fallback (sem GSAP) continua usando as
+   transições e as classes de estado abaixo. */
+html.has-gsap .book,
+html.has-gsap .book-slot.is-selected .book,
+html.has-gsap .book-slot.is-opening .book {
+  transition: none;
+}
+
+/* Pré-seleção via ?tomo= antes do primeiro paint: nada deve animar na entrada. */
+html.is-booting .book,
+html.is-booting .book-slot,
+html.is-booting .slot-shadow {
+  transition: none !important;
+}
+
+.shelf-scene.is-measuring .book {
+  transition: none !important;
+}
+
+.shelf-scene.is-dragging .book-slot.is-selected .book {
+  transition: none;
+}
+
+.book-face {
+  position: absolute;
+  top: 0;
+  display: block;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Só as faces visíveis recebem o clique; ele borbulha até o link .book.
+   Sem isso, a lombada (um plano girado 90°) não teria área clicável. */
+.book-spine,
+.book-front {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Capa frontal */
+.book-front {
+  left: 0;
+  width: var(--book-w);
+  height: var(--book-h);
+  overflow: hidden;
+  border-radius: 2px 6px 6px 2px;
+  background: var(--book-deep);
+  transform: translateZ(calc(var(--book-thickness) / 2));
+  transform-origin: left center;
+  box-shadow:
+    0 30px 56px rgba(0, 0, 0, 0.66),
+    0 8px 16px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.7s ease, transform 0.62s cubic-bezier(0.32, 0.08, 0.24, 1);
+}
+
+.book-slot.is-selected .book-front {
+  box-shadow:
+    0 38px 76px rgba(0, 0, 0, 0.74),
+    0 12px 22px rgba(0, 0, 0, 0.58),
+    0 0 60px rgba(255, 190, 110, 0.2);
+}
+
+/* Contracapa */
+.book-back {
+  left: 0;
+  width: var(--book-w);
+  height: var(--book-h);
+  border-radius: 6px 2px 2px 6px;
+  background:
+    radial-gradient(ellipse at 50% 35%, var(--book-primary), var(--book-deep) 72%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+  transform: rotateY(180deg) translateZ(calc(var(--book-thickness) / 2));
+}
+
+/* Páginas internas (aparecem quando a capa se abre) */
+.book-pages {
+  left: 0;
+  width: var(--book-w);
+  height: var(--book-h);
+  overflow: hidden;
+  border-radius: 1px 5px 5px 1px;
+  background:
+    linear-gradient(90deg, rgba(69, 43, 18, 0.46) 0, rgba(69, 43, 18, 0.1) 13%, transparent 24%),
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(82, 55, 28, 0.15) 19px 20px),
+    linear-gradient(135deg, #f7eedc, #e4d2b1);
+  box-shadow: inset 0 0 34px rgba(78, 49, 22, 0.36);
+  transform: translateZ(calc(var(--book-thickness) / 2 - 2px));
+  transition: box-shadow 0.5s ease;
+}
+
+/* Lombada */
+.book-spine {
+  top: 0;
+  left: 50%;
+  width: var(--book-thickness);
+  height: var(--book-h);
+  margin-left: calc(var(--book-thickness) / -2);
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.58) 0%, rgba(255, 255, 255, 0.1) 16%, rgba(255, 255, 255, 0.05) 42%, rgba(0, 0, 0, 0.14) 64%, rgba(0, 0, 0, 0.6) 100%),
+    linear-gradient(180deg, var(--book-primary) 0%, var(--book-primary) 34%, var(--book-deep) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(0, 0, 0, 0.42);
+  transform: translateX(calc(var(--book-w) / -2)) rotateY(-90deg);
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.book-spine::after {
+  content: "";
+  position: absolute;
+  inset: 3px 5px;
+  border-right: 1px solid rgba(0, 0, 0, 0.34);
+  border-left: 1px solid rgba(255, 238, 198, 0.22);
+  pointer-events: none;
+}
+
+/* Borda das páginas (lado direito) */
+.book-edge {
+  top: 0;
+  left: 50%;
+  width: var(--book-thickness);
+  height: var(--book-h);
+  margin-left: calc(var(--book-thickness) / -2);
+  background:
+    repeating-linear-gradient(90deg, #efe4cd 0 1px, #c9b48d 1px 2px, #f5ecd8 2px 3px);
+  box-shadow: inset 0 0 10px rgba(50, 30, 10, 0.55);
+  transform: translateX(calc(var(--book-w) / 2)) rotateY(90deg);
+}
+
+/* Detalhes da lombada */
+.spine-cap {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 7px;
+  background: linear-gradient(180deg, #f6dfae 0%, var(--book-accent) 42%, #7b592b 100%);
+  box-shadow:
+    0 0 0 1px rgba(20, 10, 5, 0.55),
+    0 4px 0 -2px var(--book-accent),
+    0 6px 0 -2px rgba(20, 10, 5, 0.55);
+  opacity: 0.94;
+}
+
+.spine-cap-top {
+  top: 17px;
+}
+
+.spine-cap-bottom {
+  bottom: 17px;
+  transform: scaleY(-1);
+}
+
+.spine-symbol {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  left: 0;
+  color: var(--book-accent);
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.spine-title {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--book-accent);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.72),
+    0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.spine-ornament {
+  position: absolute;
+  right: 0;
+  bottom: 62px;
+  left: 0;
+  color: var(--book-accent);
+  font-size: 0.62rem;
+  line-height: 1;
+  text-align: center;
+  opacity: 0.82;
+}
+
+.spine-numeral {
+  position: absolute;
+  right: 0;
+  bottom: 36px;
+  left: 0;
+  color: var(--book-ink);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-align: center;
+  opacity: 0.86;
+}
+
+/* Capa: arte + tipografia sobreposta */
+.cover {
+  isolation: isolate;
+  display: block;
+  background: var(--book-deep);
+}
+
+.cover-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cover-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 18%, transparent 34%, transparent 74%, rgba(0, 0, 0, 0.24) 100%);
+  pointer-events: none;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 240, 205, 0.2),
+    inset 0 0 28px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+/* Sobre a arte, a única informação é o título. */
+.cover-title {
+  position: absolute;
+  top: var(--cover-title-top, 8.6%);
+  right: 7%;
+  left: 7%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--book-accent);
+  font-family: var(--font-display);
+  text-align: center;
+}
+
+.cover-title-line {
+  display: block;
+  color: var(--book-accent);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 1px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(0, 0, 0, 0.35);
+  text-transform: uppercase;
+}
+
+.cover-title-line.is-last {
+  margin-top: 1px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  line-height: 1.06;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .cover-title-line {
+    background: linear-gradient(180deg, #fff5d9 0%, var(--book-accent) 46%, #8a642e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.72));
+  }
+}
+
+/* Hover: o livro é puxado alguns milímetros para fora da estante */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.has-gsap) .book-slot:not(.is-selected):not(.is-returning):hover .book {
+    transform: perspective(2000px) translate3d(0, -9px, 26px) rotateY(90deg);
+  }
+
+  .book-slot:not(.is-selected):not(.is-returning):hover .book-spine {
+    filter: brightness(1.13);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 235, 190, 0.24),
+      0 0 0 1px rgba(0, 0, 0, 0.42),
+      0 0 28px rgba(255, 190, 90, 0.26);
+  }
+
+  .book-slot:not(.is-selected):not(.is-returning):hover .slot-shadow {
+    opacity: 0.95;
+    transform: translateX(-50%) scaleX(1.08);
+  }
+
+  .book-slot.is-selected .book:hover .book-front {
+    box-shadow:
+      0 40px 80px rgba(0, 0, 0, 0.76),
+      0 12px 22px rgba(0, 0, 0, 0.58),
+      0 0 74px rgba(255, 200, 124, 0.28);
+  }
+}
+
+/* Foco visível */
+.book:focus-visible {
+  outline: none;
+}
+
+.book:focus-visible .book-spine {
+  filter: brightness(1.16);
+  box-shadow:
+    0 0 0 2px var(--gold-100),
+    0 0 0 3px rgba(20, 10, 5, 0.8),
+    0 0 26px rgba(255, 210, 130, 0.6);
+}
+
+.book-slot.is-selected .book:focus-visible .book-front {
+  box-shadow:
+    0 0 0 2px var(--gold-100),
+    0 0 0 3px rgba(20, 10, 5, 0.8),
+    0 38px 76px rgba(0, 0, 0, 0.74),
+    0 0 60px rgba(255, 190, 110, 0.3);
+}
+
+/* Abertura do livro selecionado */
+.book-slot.is-opening {
+  z-index: 80;
+}
+
+/* Com GSAP, o impulso de abertura de .book é um tween; sem GSAP, é CSS. */
+html:not(.has-gsap) .book-slot.is-opening .book {
+  transition: transform 0.6s var(--ease-out);
+  transform: perspective(2000px)
+    translate3d(calc(var(--fly-x, 0px) + 6px), calc(var(--fly-y, 0px) - 10px), 0)
+    rotateY(-5deg)
+    scale(calc(var(--fly-scale, 1.25) + 0.045));
+}
+
+.book-slot.is-opening .book-front {
+  transform: translateZ(calc(var(--book-thickness) / 2 + 3px)) rotateY(-132deg);
+  box-shadow:
+    0 42px 84px rgba(0, 0, 0, 0.7),
+    0 0 70px rgba(255, 200, 124, 0.3);
+}
+
+.book-slot.is-opening .book-pages {
+  box-shadow:
+    inset 0 0 42px rgba(78, 49, 22, 0.44),
+    0 0 0 1px rgba(50, 30, 12, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Prateleira de madeira
+   -------------------------------------------------------------------------- */
+
+.shelf-board {
+  position: absolute;
+  right: -4%;
+  bottom: 30px;
+  left: -4%;
+  z-index: 8;
+  height: 32px;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.66));
+}
+
+.board-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 8px;
+  border-top: 1px solid rgba(255, 216, 160, 0.36);
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, #a37446 0%, #734a2a 38%, #4c2e19 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.board-face {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-bottom: 3px solid #110905;
+  border-radius: 0 0 4px 4px;
+  background:
+    linear-gradient(180deg, rgba(255, 196, 126, 0.12) 0%, transparent 20%, rgba(0, 0, 0, 0.36) 100%),
+    url("../images/textures/wood.svg") center / 420px 120px repeat,
+    linear-gradient(180deg, #4a2c18 0%, #321c0f 46%, #1c1009 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 170, 0.16),
+    inset 0 -9px 14px rgba(0, 0, 0, 0.5);
+}
+
+.board-inlay {
+  position: absolute;
+  top: 17px;
+  right: 5%;
+  left: 5%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-500) 12%, var(--gold-300) 50%, var(--gold-500) 88%, transparent);
+  box-shadow: 0 0 9px rgba(255, 190, 100, 0.22);
+  opacity: 0.58;
+}
+
+.board-bracket {
+  position: absolute;
+  top: 4px;
+  width: 62px;
+  height: 24px;
+  border-top: 2px solid var(--gold-500);
+  opacity: 0.64;
+}
+
+.board-bracket--left {
+  left: 2.4%;
+  border-left: 2px solid var(--gold-500);
+  border-radius: 5px 0 0 0;
+}
+
+.board-bracket--right {
+  right: 2.4%;
+  border-right: 2px solid var(--gold-500);
+  border-radius: 0 5px 0 0;
+}
+
+.scene-hint {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  z-index: 9;
+  color: rgba(239, 217, 173, 0.46);
+  font-family: var(--font-display);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.swipe-hint {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Setas de navegação
+   -------------------------------------------------------------------------- */
+
+.nav-arrow {
+  position: absolute;
+  top: 44%;
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 58px;
+  height: 78px;
+  transform: translateY(-50%);
+  border: 1px solid rgba(201, 159, 92, 0.34);
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(34, 21, 14, 0.84), rgba(11, 7, 5, 0.88));
+  color: var(--gold-200);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 235, 190, 0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.nav-arrow--prev {
+  left: clamp(2px, 1vw, 18px);
+}
+
+.nav-arrow--next {
+  right: clamp(2px, 1vw, 18px);
+}
+
+.nav-arrow .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.nav-arrow-label {
+  color: rgba(239, 217, 173, 0.6);
+  font-family: var(--font-display);
+  font-size: 0.47rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.nav-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-arrow:hover {
+    border-color: var(--gold-300);
+    background: linear-gradient(180deg, rgba(66, 39, 22, 0.92), rgba(24, 14, 9, 0.94));
+    color: var(--gold-100);
+    box-shadow:
+      0 14px 30px rgba(0, 0, 0, 0.56),
+      0 0 28px rgba(255, 190, 90, 0.2);
+  }
+
+  .nav-arrow--prev:hover {
+    transform: translateY(-50%) translateX(-3px);
+  }
+
+  .nav-arrow--next:hover {
+    transform: translateY(-50%) translateX(3px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Trilho mobile de lombadas
+   -------------------------------------------------------------------------- */
+
+.mobile-rail {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Painel de pergaminho (ficha do tomo)
+   -------------------------------------------------------------------------- */
+
+.book-info {
+  --info-accent: #6a171d;
+  position: relative;
+  z-index: 15;
+  align-self: center;
+  width: 100%;
+  max-height: calc(100svh - var(--header-h) - 46px);
+  padding: 36px 34px 32px 38px;
+  overflow-y: auto;
+  border-left: 6px solid var(--info-accent);
+  border-radius: 2px 8px 8px 2px;
+  scrollbar-color: rgba(91, 62, 32, 0.5) transparent;
+  scrollbar-width: thin;
+  transition: border-color 0.5s ease;
+  animation: infoPanelIn 0.85s var(--ease-out) 0.12s both;
+}
+
+.book-info::-webkit-scrollbar {
+  width: 6px;
+}
+
+.book-info::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(91, 62, 32, 0.45);
+}
+
+@keyframes infoPanelIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes infoIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.info-empty,
+.info-book {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  animation: infoIn 0.46s var(--ease-out) both;
+}
+
+.info-empty > *,
+.info-book > * {
+  flex: none;
+}
+
+.info-kicker {
+  margin-bottom: 12px;
+}
+
+.info-title {
+  margin-bottom: 14px;
+}
+
+.info-lead {
+  margin-bottom: 18px;
+}
+
+.info-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(91, 62, 32, 0.28);
+  border-bottom: 1px solid rgba(91, 62, 32, 0.28);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.info-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-stats .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--crimson-600);
+}
+
+.info-divider {
+  margin: 16px 0 14px;
+}
+
+.info-heading {
+  margin-bottom: 6px;
+  color: var(--crimson-600);
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.info-chapters li {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(91, 62, 32, 0.24);
+}
+
+.info-chapters .chapter-num {
+  flex: none;
+  width: 21px;
+  color: var(--crimson-600);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.info-chapters .chapter-name {
+  color: var(--ink-brown);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.info-chapters .more-chapters {
+  border-bottom: 0;
+  padding-top: 6px;
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.info-book .btn-open {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.info-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 11px;
+  color: var(--ink-faint);
+  font-size: 0.86rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.info-hint .icon {
+  width: 11px;
+  height: 11px;
+  margin-top: 0.3em;
+  color: var(--crimson-500);
+}
+
+.info-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.info-steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: start;
+  gap: 12px;
+  padding: 8px 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.42;
+}
+
+.info-steps strong {
+  color: var(--ink-brown);
+  font-weight: 700;
+}
+
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border: 1px solid rgba(106, 23, 29, 0.42);
+  border-radius: 50%;
+  background: rgba(255, 248, 230, 0.34);
+  color: var(--crimson-600);
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.info-footnote {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(91, 62, 32, 0.26);
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.42;
+}
+
+.info-footnote span {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-faint);
+  font-family: var(--font-display);
+  font-size: 0.54rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Véu de transição para a abertura do livro */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: radial-gradient(circle at 50% 44%, rgba(48, 28, 15, 0.6) 0%, rgba(7, 4, 3, 0.97) 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.page-veil.is-active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --------------------------------------------------------------------------
+   Ajustes para notebooks menores (981px–1220px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1280px) {
+  .header-motto {
+    display: none;
+  }
+}
+
+@media (max-width: 1220px) and (min-width: 981px) {
+  .library-stage {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 14px;
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .book-info {
+    padding: 30px 26px 28px 30px;
+  }
+
+  .nav-arrow {
+    width: 46px;
+    height: 64px;
+    gap: 0;
+  }
+
+  .nav-arrow .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nav-arrow-label {
+    display: none;
+  }
+
+  .shelf-row {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 981px) {
+  .header-meta .meta-item:last-child,
+  .header-meta .meta-dot {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile & tablet em pé: experiência própria, focada na capa
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  :root {
+    --header-h: 66px;
+  }
+
+  .library-page {
+    background:
+      linear-gradient(180deg, rgba(8, 5, 4, 0.8) 0%, rgba(8, 5, 4, 0.3) 20%, rgba(9, 6, 4, 0.88) 48%, #0b0705 68%),
+      url("../images/textures/hall-backdrop.svg") center top / auto 760px no-repeat,
+      #0b0705;
+  }
+
+  /* Mesmo enquadramento do fundo no mobile: topo fixo, 760 px de altura. */
+  .hall-sky,
+  .hall-grade {
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: 760px;
+  }
+
+  .site-header {
+    height: var(--header-h);
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .site-header::after {
+    right: 16px;
+    bottom: 6px;
+    left: 16px;
+  }
+
+  .site-header .brand {
+    gap: 10px;
+  }
+
+  .site-header .brand-name {
+    font-size: 1rem;
+    letter-spacing: 0.07em;
+  }
+
+  .site-header .brand-tag {
+    margin-top: 4px;
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+  }
+
+  .header-rule,
+  .header-motto {
+    display: none;
+  }
+
+  .header-meta {
+    margin-left: auto;
+    gap: 0;
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+  }
+
+  .header-meta .meta-dot,
+  .header-meta .meta-item:last-child {
+    display: none;
+  }
+
+  .header-meta .meta-item .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .library-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+    padding: 0 0 30px;
+  }
+
+  .stage-glow {
+    width: 120vw;
+  }
+
+  .stage-glow--left {
+    top: 4%;
+    left: -40%;
+  }
+
+  .stage-glow--right {
+    display: none;
+  }
+
+  .shelf-zone {
+    flex: none;
+  }
+
+  .shelf-scene {
+    flex: none;
+    width: 100%;
+    height: clamp(430px, 58svh, 560px);
+    min-height: 0;
+    touch-action: pan-y;
+  }
+
+  .empty-alcove {
+    top: 42%;
+    width: 84%;
+  }
+
+  .empty-title {
+    margin-top: 2px;
+    font-size: 1.12rem;
+    letter-spacing: 0.14em;
+  }
+
+  .empty-text {
+    margin-top: 5px;
+    font-size: 0.96rem;
+  }
+
+  .shelf-row {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform: none;
+  }
+
+  .book-slot {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 420px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .book-slot.is-selected {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 60;
+  }
+
+  .book-slot.is-returning {
+    opacity: 0;
+    z-index: 55;
+    transition: opacity 0.5s ease 0.12s;
+  }
+
+  .book-slot .slot-shadow {
+    display: none;
+  }
+
+  .book-slot.is-selected .book {
+    transform: perspective(2000px)
+      translate3d(calc(var(--drag-x, 0px)), var(--fly-y, 0px), 0)
+      rotateY(var(--drag-rot, 0deg))
+      scale(var(--fly-scale, 1.25));
+  }
+
+  .book-slot.is-opening .book {
+    transform: perspective(2000px)
+      translate3d(6px, calc(var(--fly-y, 0px) - 8px), 0)
+      rotateY(-5deg)
+      scale(calc(var(--fly-scale, 1.25) + 0.04));
+  }
+
+  .shelf-board {
+    display: none;
+  }
+
+  .scene-hint {
+    display: none;
+  }
+
+  .swipe-hint {
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    left: 0;
+    z-index: 9;
+    display: block;
+    color: rgba(239, 217, 173, 0.48);
+    font-family: var(--font-display);
+    font-size: 0.52rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .nav-arrow {
+    top: 44%;
+    gap: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(30, 19, 13, 0.82), rgba(10, 7, 5, 0.9));
+  }
+
+  .nav-arrow--prev {
+    left: 10px;
+  }
+
+  .nav-arrow--next {
+    right: 10px;
+  }
+
+  .nav-arrow .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-arrow-label {
+    display: none;
+  }
+
+  .mobile-rail {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 6px 14px 10px;
+  }
+
+  .rail-spine {
+    position: relative;
+    display: flex;
+    flex: 0 1 46px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 46px;
+    min-width: 0;
+    height: 112px;
+    padding: 8px 0 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 235, 190, 0.18);
+    border-radius: 3px 3px 2px 2px;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.52) 0%, rgba(255, 255, 255, 0.1) 20%, transparent 48%, rgba(0, 0, 0, 0.5) 100%),
+      linear-gradient(180deg, var(--book-primary) 0%, var(--book-deep) 100%);
+    color: var(--book-accent);
+    box-shadow:
+      inset 0 7px 0 -3px var(--book-accent),
+      inset 0 -7px 0 -3px var(--book-accent),
+      0 8px 16px rgba(0, 0, 0, 0.45);
+    transform-origin: center bottom;
+    transition:
+      transform 0.38s var(--ease-spring),
+      box-shadow 0.3s ease,
+      filter 0.3s ease;
+  }
+
+  .rail-spine::after {
+    content: "";
+    position: absolute;
+    inset: 2px 4px;
+    border-right: 1px solid rgba(0, 0, 0, 0.3);
+    border-left: 1px solid rgba(255, 238, 198, 0.18);
+    pointer-events: none;
+  }
+
+  .rail-spine[aria-pressed="true"] {
+    transform: translateY(-10px);
+    filter: brightness(1.1);
+    box-shadow:
+      inset 0 7px 0 -3px var(--book-accent),
+      inset 0 -7px 0 -3px var(--book-accent),
+      0 0 0 1px var(--book-accent),
+      0 14px 24px rgba(0, 0, 0, 0.6),
+      0 0 24px rgba(255, 190, 90, 0.26);
+  }
+
+  .rail-spine:active {
+    transform: translateY(-4px) scale(0.97);
+  }
+
+  .rail-symbol {
+    position: relative;
+    z-index: 1;
+    color: var(--book-accent);
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", var(--font-display);
+    font-size: 0.66rem;
+    line-height: 1;
+    opacity: 0.9;
+  }
+
+  .rail-title {
+    position: relative;
+    z-index: 1;
+    color: var(--book-accent);
+    font-family: var(--font-display);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+  }
+
+  .rail-numeral {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 245, 220, 0.72);
+    font-family: var(--font-display);
+    font-size: 0.47rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+
+  .book-info {
+    align-self: center;
+    width: auto;
+    max-width: 620px;
+    max-height: none;
+    margin: 14px 14px 0;
+    padding: 28px 22px 26px 26px;
+    overflow: visible;
+    border-left-width: 5px;
+    border-radius: 2px 7px 7px 2px;
+    animation-delay: 0.08s;
+  }
+
+  .book-info::after {
+    inset: 8px;
+  }
+
+  .info-title {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+  }
+
+  .info-lead {
+    font-size: 1.03rem;
+  }
+
+  .info-steps li {
+    font-size: 0.99rem;
+  }
+
+  .btn-open {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header .brand-tag {
+    display: none;
+  }
+
+  .mobile-rail {
+    gap: 5px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .rail-spine {
+    flex-basis: 40px;
+    width: 40px;
+    height: 102px;
+  }
+
+  .rail-title {
+    font-size: 0.54rem;
+  }
+
+  .book-info {
+    margin-right: 10px;
+    margin-left: 10px;
+    padding: 24px 18px 22px 22px;
+  }
+}
+
+/* Telas baixas em desktop: evita que a estante esmague */
+@media (min-width: 981px) and (max-height: 700px) {
+  .shelf-scene {
+    min-height: 560px;
+  }
+
+  .book-info {
+    max-height: calc(100svh - var(--header-h) - 24px);
+    padding-top: 28px;
+    padding-bottom: 26px;
+  }
+}

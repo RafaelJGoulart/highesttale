@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Um grimório de Essência bruta e disciplina arcana. Descubra os cinco elementos, as escolas de magia e os feitiços que moldaram a Era da Convergência.">
+  <title>Os Nove Elementos · Grimório de Magias · Highest Tale</title>
+
+  <link rel="preload" href="../../static/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../static/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../static/css/main.css">
+  <link rel="stylesheet" href="../../static/css/book.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    
+  </script>
+</head>
+<body class="page-book" data-page="book">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  
+<div class="reader-page theme-magias" style="--book-primary: #15263f; --book-deep: #050d18; --book-accent: #cce8fe; --book-thickness: 73px; --cover-title-top: 20.5%;">
+  <header class="reader-header" id="readerHeader">
+    <a class="brand brand--compact" href="../../index.html" aria-label="Highest Tale — ir para a estante">
+      <span class="brand-text">
+        <span class="brand-name">Highest <em>Tale</em></span>
+        <span class="brand-tag">Estante de RPG</span>
+      </span>
+    </a>
+
+    <div class="reader-book">
+      <span class="reader-book-sigil" aria-hidden="true">☽</span>
+      <span class="reader-book-text">
+        <span class="reader-book-name">Grimório de Magias</span>
+        <span class="reader-chapter-name">Capítulo 02 · Os Nove Elementos</span>
+      </span>
+    </div>
+
+    <div class="reader-actions">
+      <button type="button" class="btn-toc" id="tocToggle" aria-controls="bookSidebar" aria-expanded="false">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg> <span>Índice</span>
+      </button>
+      <a class="btn-back" href="../../index.html?tomo=magias" data-return-library aria-label="Voltar à estante">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+        <span class="btn-back-long">Voltar à estante</span>
+        <span class="btn-back-short" aria-hidden="true">Estante</span>
+      </a>
+    </div>
+
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  </header>
+
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+  <div class="reader-layout">
+    <aside class="book-sidebar" id="bookSidebar" aria-label="Índice de Grimório de Magias">
+      <div class="sidebar-head">
+        <span class="sidebar-art" aria-hidden="true">
+          <img src="../../static/images/covers/magias.svg" alt="">
+        </span>
+        <div class="sidebar-headtext">
+          <p class="sidebar-kicker">Tomo III</p>
+          <p class="sidebar-title">Grimório de Magias</p>
+          <p class="sidebar-sub">3 capítulos</p>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Capítulos de Grimório de Magias">
+        <p class="toc-heading"><span>Índice</span><span class="toc-rule" aria-hidden="true"></span></p>
+        <ol class="toc-list">
+          
+          <li>
+            <a class="toc-link"
+               href="introducao.html"
+               >
+              <span class="toc-num" aria-hidden="true">01</span>
+              <span class="toc-text">
+                <span class="toc-title">Introdução à Magia</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link is-active"
+               href="elementos.html"
+               aria-current="page">
+              <span class="toc-num" aria-hidden="true">02</span>
+              <span class="toc-text">
+                <span class="toc-title">Os Nove Elementos</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="criandomagias.html"
+               >
+              <span class="toc-num" aria-hidden="true">03</span>
+              <span class="toc-text">
+                <span class="toc-title">Criando Magias</span>
+              </span>
+            </a>
+          </li>
+          
+        </ol>
+      </nav>
+
+      <a class="sidebar-back" href="../../index.html?tomo=magias">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg> Voltar à estante
+      </a>
+
+      <button type="button" class="sidebar-close" id="tocClose" aria-label="Fechar índice">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </aside>
+
+    <main class="reader-main" id="conteudo">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="../../index.html">Estante</a>
+        <span aria-hidden="true">/</span>
+        <span>Grimório de Magias</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Os Nove Elementos</span>
+      </nav>
+
+      <article class="reading-sheet parchment" id="readingSheet"
+               data-book="magias"
+               data-chapter="elementos"
+               data-prev-url="introducao.html"
+               data-next-url="criandomagias.html">
+        <header class="chapter-head">
+          <p class="chapter-kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span>Capítulo 02</span>
+            <span class="kicker-line" aria-hidden="true"></span>
+          </p>
+          <h1 class="chapter-title">Os Nove Elementos</h1>
+          <div class="chapter-meta">
+            <span>784 palavras</span>
+          </div>
+        </header>
+
+        
+
+        
+
+        <div class="prose" id="chapterContent">
+          <p>As magias podem ter atribuídas a si características elementais sem custo adicional se dentro das sinergias do seu usuário, magias que não são da sinergia do seu usuário terão o custo de + 1.2 o custo básico da magia.</p>
+<p>Vamos imaginar aquele exemplo da magia nível 5 que já citamos aqui, o custo dela seria de 8, mas como temos o multiplicador de 1.2, o custo dela se transforma em 9.6, nesse caso os custos sempre serão arredondados para cima, se transformando em 10 de custo por conta do mago não ter sinergia com aquele elemento.</p>
+<p>Além do custo, existe o tipo da magia, óbvio que fogo pode curar, mas dentro da filosofia que vemos normalmente no fogo, esse elemento normalmente não causa cura e sim muito dano em volta.</p>
+<p><img alt="Círculos elementais" src="elementos.png" /></p>
+<h1 id="elementos-de-primeira-linha">Elementos de Primeira Linha</h1>
+<p>Os Elementos de primeira linha são os elementos básicos, eles funcionam de forma simples e como as pessoas acham na natureza.</p>
+<h3 id="ether">✨Ether</h3>
+<p>Tipo: Neutro</p>
+<p>O elemento que rege todas as magias, o mais básico e versátil de todos, pode aplicar a grande maioria dos efeitos. Normalmente esse elemento se manifesta de cores diferentes e ele pode influenciar as cores dos outros elementos.</p>
+<h3 id="fogo">🔥Fogo</h3>
+<p>Tipo: Ofensivo</p>
+<p>O elemento da destruição, da energia e da transformação. O fogo consome tudo que toca, convertendo matéria em calor e luz. Magias desse elemento costumam causar grande dano, aplicar queimaduras e espalhar-se rapidamente pelo campo de batalha.</p>
+<h3 id="especialidades">Especialidades</h3>
+<ul>
+<li>Alto dano</li>
+<li>Explosões</li>
+<li>Queimaduras</li>
+<li>Pressão ofensiva</li>
+<li>Destruição de estruturas</li>
+</ul>
+<h3 id="ideias">Ideias</h3>
+<p><strong>Projétil</strong></p>
+<blockquote>
+<p>Bolas de fogo, lanças flamejantes, explosões concentradas.
+</p>
+</blockquote>
+<p><strong>Encantamento</strong></p>
+<blockquote>
+<p>Encantar uma arma com chamas, envolver o corpo em fogo ou fazer um alvo entrar em combustão.
+</p>
+</blockquote>
+<p><strong>Conjuração</strong></p>
+<blockquote>
+<p>Criar pilares de fogo, brasas vivas ou muralhas flamejantes.
+</p>
+</blockquote>
+<p><strong>Campo</strong></p>
+<blockquote>
+<p>Transformar uma área em um mar de chamas.
+</p>
+</blockquote>
+<h1 id="agua">💧 Água</h1>
+<p><strong>Tipo:</strong> Neutro</p>
+<p>O elemento da adaptação, da fluidez e da restauração. A água muda de forma conforme a necessidade, sendo capaz tanto de proteger e curar quanto de desgastar seus inimigos lentamente.</p>
+<h3 id="especialidades_1">Especialidades</h3>
+<ul>
+<li>Cura</li>
+<li>Controle</li>
+<li>Mobilidade</li>
+<li>Limpeza de efeitos</li>
+<li>Adaptação</li>
+</ul>
+<h3 id="ideias_1">Ideias</h3>
+<p><strong>Projétil</strong></p>
+<blockquote>
+<p>Chicotes d&rsquo;água, jatos pressurizados, lanças líquidas.
+</p>
+</blockquote>
+<p><strong>Encantamento</strong></p>
+<blockquote>
+<p>Regeneração, fortalecimento do corpo, respiração aquática.
+</p>
+</blockquote>
+<p><strong>Conjuração</strong></p>
+<blockquote>
+<p>Barreiras de água, fontes, correntes ou plataformas.
+</p>
+</blockquote>
+<p><strong>Campo</strong></p>
+<blockquote>
+<p>Chuvas restauradoras, terrenos alagados, névoas densas.
+</p>
+</blockquote>
+<h1 id="terra">🌱 Terra</h1>
+<p><strong>Tipo:</strong> Defensivo</p>
+<p>O elemento da estabilidade, da resistência e da perseverança. A terra representa aquilo que permanece firme diante do caos. Suas magias criam barreiras, fortalecem aliados e dificultam o avanço dos inimigos.</p>
+<h3 id="especialidades_2">Especialidades</h3>
+<ul>
+<li>Defesa</li>
+<li>Armaduras</li>
+<li>Barreiras</li>
+<li>Controle de terreno</li>
+<li>Resistência</li>
+</ul>
+<h3 id="ideias_2">Ideias</h3>
+<p><strong>Projétil</strong></p>
+<blockquote>
+<p>Rochas, espinhos minerais, estacas emergindo do chão.
+</p>
+</blockquote>
+<p><strong>Encantamento</strong></p>
+<blockquote>
+<p>Pele de pedra, aumento de resistência, fortalecimento físico.
+</p>
+</blockquote>
+<p><strong>Conjuração</strong></p>
+<blockquote>
+<p>Muralhas, pontes, fortalezas, prisões de pedra.
+</p>
+</blockquote>
+<p><strong>Campo</strong></p>
+<blockquote>
+<p>Terreno acidentado, tremores, áreas de proteção.
+</p>
+</blockquote>
+<h1 id="ar">🌪 Ar</h1>
+<p><strong>Tipo:</strong> Neutro</p>
+<p>O elemento da velocidade, da liberdade e da precisão. O ar é invisível, imprevisível e está sempre em movimento. Suas magias favorecem mobilidade, deslocamento e ataques rápidos.</p>
+<h3 id="especialidades_3">Especialidades</h3>
+<ul>
+<li>Velocidade</li>
+<li>Precisão</li>
+<li>Mobilidade</li>
+<li>Empurrões</li>
+<li>Alcance</li>
+</ul>
+<h3 id="ideias_3">Ideias</h3>
+<p><strong>Projétil</strong></p>
+<blockquote>
+<p>Lâminas de vento, rajadas cortantes, tornados.
+</p>
+</blockquote>
+<p><strong>Encantamento</strong></p>
+<blockquote>
+<p>Aumentar velocidade, reduzir peso, aprimorar reflexos.
+</p>
+</blockquote>
+<p><strong>Conjuração</strong></p>
+<blockquote>
+<p>Plataformas de vento, correntes ascendentes.
+</p>
+</blockquote>
+<p><strong>Campo</strong></p>
+<blockquote>
+<p>Tempestades, redemoinhos, zonas de baixa gravidade.
+</p>
+</blockquote>
+<h1 id="elementos-de-segunda-linha">Elementos de Segunda Linha</h1>
+<p>Elementos de segunda linha aparecem na natureza mas exigem de mais maestria do mago para serem utilizados.</p>
+<h1 id="raio">⚡ Raio</h1>
+<p>O elemento da velocidade absoluta. Seus ataques acontecem em um instante, perfuram defesas e castigam vários alvos em sequência.</p>
+<h3 id="especialidades_4">Especialidades</h3>
+<ul>
+<li>Ataques rápidos</li>
+<li>Velocidade aumentada</li>
+<li>Cadeias elétricas</li>
+<li>Sobrecarga</li>
+</ul>
+<h1 id="gelo">❄ Gelo</h1>
+<p><strong>Tipo:</strong> Defensivo</p>
+<p>O elemento da imobilização e da preservação. Enquanto a água se adapta, o gelo interrompe, bloqueia e aprisiona.</p>
+<h3 id="especialidades_5">Especialidades</h3>
+<ul>
+<li>Lentidão</li>
+<li>Congelamento</li>
+<li>Barreiras</li>
+<li>Controle</li>
+</ul>
+<h1 id="metal">⛓ Metal</h1>
+<p><strong>Tipo:</strong> Defensivo</p>
+<p>O elemento da disciplina e da durabilidade. O metal representa força refinada, permitindo criar armas, armaduras e estruturas praticamente inabaláveis.</p>
+<h3 id="especialidades_6">Especialidades</h3>
+<ul>
+<li>Armaduras</li>
+<li>Armas</li>
+<li>Resistência</li>
+<li>Perfuração</li>
+<li>Magnetismo (opcional)</li>
+</ul>
+<h1 id="luz">☀ Luz</h1>
+<p>O elemento da ordem, da esperança e da revelação. A luz não existe apenas para iluminar, mas para proteger, purificar e fortalecer aqueles que caminham sob sua influência. Suas magias dissipam trevas, restauram aliados e enfraquecem efeitos negativos.</p>
+<h3 id="especialidades_7">Especialidades</h3>
+<ul>
+<li>Cura</li>
+<li>Purificação</li>
+<li>Proteção</li>
+<li>Fortalecimento</li>
+<li>Revelação</li>
+</ul>
+<h3 id="ideias_4">Ideias</h3>
+<p><strong>Projétil</strong></p>
+<blockquote>
+<p>Raios de luz, lanças solares, feixes concentrados.
+</p>
+</blockquote>
+<p><strong>Encantamento</strong></p>
+<blockquote>
+<p>Bençãos, escudos luminosos, aumento de resistência ou regeneração.
+</p>
+</blockquote>
+<p><strong>Evocação</strong></p>
+<blockquote>
+<p>Espíritos de luz, aves celestiais, guardiões luminosos.
+</p>
+</blockquote>
+<p><strong>Campo</strong></p>
+<blockquote>
+<p>Áreas sagradas, círculos de proteção, luz purificadora que remove efeitos negativos.
+</p>
+</blockquote>
+<hr />
+<h1 id="sombra">🌑 Sombra</h1>
+<p>O elemento do mistério, do silêncio e da corrupção. As sombras ocultam, enfraquecem e manipulam aquilo que está além da visão. Suas magias exploram o medo, drenam energia e tornam o conjurador difícil de detectar.</p>
+<h3 id="especialidades_8">Especialidades</h3>
+<ul>
+<li>Drenagem</li>
+<li>Debuffs</li>
+<li>Ocultação</li>
+<li>Ilusões</li>
+<li>Controle mental</li>
+</ul>
+<h3 id="ideias_5">Ideias</h3>
+<p><strong>Projétil</strong></p>
+<blockquote>
+<p>Lanças sombrias, esferas de trevas, lâminas de sombra.
+</p>
+</blockquote>
+<p><strong>Encantamento</strong></p>
+<blockquote>
+<p>Drenagem de vida, invisibilidade parcial, maldições e enfraquecimento.
+</p>
+</blockquote>
+<p><strong>Evocação</strong></p>
+<blockquote>
+<p>Lobos sombrios, espectros, sombras vivas e criaturas do vazio.
+</p>
+</blockquote>
+<p><strong>Campo</strong></p>
+<blockquote>
+<p>Névoas escuras, zonas de silêncio, regiões de escuridão absoluta que dificultam a visão e fortalecem magias sombrias.
+</p>
+</blockquote>
+        </div>
+
+        <footer class="chapter-end" aria-hidden="true">
+          <span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span>
+        </footer>
+      </article>
+
+      <nav class="chapter-nav" aria-label="Navegação entre capítulos">
+        
+        <a class="chapter-nav-link chapter-nav-link--prev" href="introducao.html" rel="prev">
+          <span class="chapter-nav-dir"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg> Capítulo anterior</span>
+          <span class="chapter-nav-title">Introdução à Magia</span>
+        </a>
+        
+
+        
+        <a class="chapter-nav-link chapter-nav-link--next" href="criandomagias.html" rel="next">
+          <span class="chapter-nav-dir">Próximo capítulo <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></span>
+          <span class="chapter-nav-title">Criando Magias</span>
+        </a>
+        
+      </nav>
+
+      <p class="reader-colophon">Grimório de Magias · Highest Tale</p>
+    </main>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>
+    <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</div>
+
+
+  <noscript>
+    <div class="noscript-note">Ative o JavaScript para ver os livros em 3D e navegar pela estante. Sem ele, você ainda pode abrir cada tomo diretamente.</div>
+  </noscript>
+
+  <script src="../../static/js/navigation.js" defer></script>
+  
+</body>
+</html>

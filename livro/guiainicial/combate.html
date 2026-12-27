@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="O alicerce de toda aventura: como nascem os heróis, como os dados decidem seu destino e como o mundo responde a cada escolha.">
+  <title>Combate · Guia Inicial · Highest Tale</title>
+
+  <link rel="preload" href="../../static/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../static/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../static/css/main.css">
+  <link rel="stylesheet" href="../../static/css/book.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    
+  </script>
+</head>
+<body class="page-book" data-page="book">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  
+<div class="reader-page theme-guiainicial" style="--book-primary: #2a1015; --book-deep: #1a060a; --book-accent: #c6c6c8; --book-thickness: 84px; --cover-title-top: 20.5%;">
+  <header class="reader-header" id="readerHeader">
+    <a class="brand brand--compact" href="../../index.html" aria-label="Highest Tale — ir para a estante">
+      <span class="brand-text">
+        <span class="brand-name">Highest <em>Tale</em></span>
+        <span class="brand-tag">Estante de RPG</span>
+      </span>
+    </a>
+
+    <div class="reader-book">
+      <span class="reader-book-sigil" aria-hidden="true">✦</span>
+      <span class="reader-book-text">
+        <span class="reader-book-name">Guia Inicial</span>
+        <span class="reader-chapter-name">Capítulo 03 · Combate</span>
+      </span>
+    </div>
+
+    <div class="reader-actions">
+      <button type="button" class="btn-toc" id="tocToggle" aria-controls="bookSidebar" aria-expanded="false">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg> <span>Índice</span>
+      </button>
+      <a class="btn-back" href="../../index.html?tomo=guiainicial" data-return-library aria-label="Voltar à estante">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+        <span class="btn-back-long">Voltar à estante</span>
+        <span class="btn-back-short" aria-hidden="true">Estante</span>
+      </a>
+    </div>
+
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  </header>
+
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+  <div class="reader-layout">
+    <aside class="book-sidebar" id="bookSidebar" aria-label="Índice de Guia Inicial">
+      <div class="sidebar-head">
+        <span class="sidebar-art" aria-hidden="true">
+          <img src="../../static/images/covers/guiainicial.svg" alt="">
+        </span>
+        <div class="sidebar-headtext">
+          <p class="sidebar-kicker">Tomo I</p>
+          <p class="sidebar-title">Guia Inicial</p>
+          <p class="sidebar-sub">4 capítulos</p>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Capítulos de Guia Inicial">
+        <p class="toc-heading"><span>Índice</span><span class="toc-rule" aria-hidden="true"></span></p>
+        <ol class="toc-list">
+          
+          <li>
+            <a class="toc-link"
+               href="introducao.html"
+               >
+              <span class="toc-num" aria-hidden="true">01</span>
+              <span class="toc-text">
+                <span class="toc-title">Introdução</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="atributos.html"
+               >
+              <span class="toc-num" aria-hidden="true">02</span>
+              <span class="toc-text">
+                <span class="toc-title">Atributos e Perícias</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link is-active"
+               href="combate.html"
+               aria-current="page">
+              <span class="toc-num" aria-hidden="true">03</span>
+              <span class="toc-text">
+                <span class="toc-title">Combate</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="armas.html"
+               >
+              <span class="toc-num" aria-hidden="true">04</span>
+              <span class="toc-text">
+                <span class="toc-title">Armas</span>
+              </span>
+            </a>
+          </li>
+          
+        </ol>
+      </nav>
+
+      <a class="sidebar-back" href="../../index.html?tomo=guiainicial">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg> Voltar à estante
+      </a>
+
+      <button type="button" class="sidebar-close" id="tocClose" aria-label="Fechar índice">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </aside>
+
+    <main class="reader-main" id="conteudo">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="../../index.html">Estante</a>
+        <span aria-hidden="true">/</span>
+        <span>Guia Inicial</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Combate</span>
+      </nav>
+
+      <article class="reading-sheet parchment" id="readingSheet"
+               data-book="guiainicial"
+               data-chapter="combate"
+               data-prev-url="atributos.html"
+               data-next-url="armas.html">
+        <header class="chapter-head">
+          <p class="chapter-kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span>Capítulo 03</span>
+            <span class="kicker-line" aria-hidden="true"></span>
+          </p>
+          <h1 class="chapter-title">Combate</h1>
+          <div class="chapter-meta">
+            <span>1122 palavras</span>
+          </div>
+        </header>
+
+        
+
+        
+
+        <div class="prose" id="chapterContent">
+          <h1 id="combate">Combate</h1>
+<p>O combate representa momentos de conflito e ação, nos quais cada personagem precisa tomar decisões para atacar seus adversários, conjurar magias, proteger seus aliados ou realizar outras atividades.</p>
+<p>Para organizar essas situações, o combate é dividido em <strong>rodadas e turnos</strong>. Durante cada rodada, todos os participantes têm a oportunidade de agir, seguindo a ordem estabelecida pelo teste de Iniciativa.</p>
+<p>Durante seu turno, cada personagem dispõe de diferentes tipos de ações, que determinam o que pode fazer durante o combate.</p>
+<h2 id="tipos-de-acoes">Tipos de Ações</h2>
+<p>Existem diferentes categorias de ações que podem ser utilizadas durante um combate:</p>
+<ul>
+<li><strong>Ação:</strong> representa a principal atividade realizada pelo personagem, como atacar, conjurar uma magia ou utilizar um item.</li>
+<li><strong>Movimento:</strong> permite que o personagem se desloque pelo campo de batalha.</li>
+<li><strong>Ação Bônus:</strong> uma ação adicional concedida por determinadas habilidades, talentos ou magias.</li>
+<li><strong>Reação:</strong> representa uma resposta imediata a um acontecimento, podendo ser utilizada mesmo fora do próprio turno.</li>
+<li><strong>Ação Livre:</strong> engloba pequenas interações que não exigem o gasto de uma ação, como falar ou realizar gestos simples.</li>
+</ul>
+<p>Cada categoria possui suas próprias regras e limitações, explicadas nas seções a seguir.</p>
+<h2 id="iniciativa">Iniciativa</h2>
+<p>No início de um combate, todas as criaturas participantes devem realizar um teste de <strong>Iniciativa</strong>.</p>
+<p>Os resultados determinam a ordem em que cada criatura realizará seu turno. Aquele que obtiver o maior resultado age primeiro, seguido pelos demais participantes em ordem decrescente.</p>
+<p>Em caso de empate, terá prioridade a criatura com maior valor de <strong>Destreza</strong>. Caso o empate persista, o Mestre decidirá quem age primeiro.</p>
+<p>A ordem de Iniciativa permanece a mesma durante todo o combate, salvo quando alguma habilidade ou efeito determinar o contrário.</p>
+<h2 id="estrutura-de-um-turno">Estrutura de um Turno</h2>
+<p>Quando chega sua vez de agir, o personagem pode realizar as seguintes atividades:</p>
+<ul>
+<li><strong>1 Ação</strong></li>
+<li><strong>1 Ação Bônus</strong>, caso possua alguma habilidade que permita utilizá-la.</li>
+<li><strong>1 Movimento</strong>, respeitando seu deslocamento disponível.</li>
+<li><strong>Interações simples</strong>, conforme a situação e o bom senso do Mestre.</li>
+</ul>
+<p>Essas atividades podem ser realizadas em qualquer ordem, permitindo que o personagem combine suas ações de diferentes maneiras.</p>
+<p>Após concluir suas atividades, o turno termina e a vez passa para a próxima criatura na ordem de Iniciativa.</p>
+<h2 id="acao">Ação</h2>
+<p>A Ação representa a principal atividade realizada pelo personagem durante seu turno. Ela pode ser utilizada para executar diferentes tarefas, desde atacar um adversário até auxiliar um aliado.</p>
+<p>Alguns exemplos de ações incluem:</p>
+<ul>
+<li><strong>Atacar:</strong> realizar um ataque físico contra uma criatura.</li>
+<li><strong>Conjurar Magia:</strong> utilizar uma magia disponível para o personagem.</li>
+<li><strong>Utilizar Item:</strong> consumir ou ativar um item.</li>
+<li><strong>Ajudar:</strong> auxiliar um aliado na realização de uma tarefa.</li>
+<li><strong>Preparar:</strong> definir uma ação que será executada posteriormente, mediante uma condição específica.</li>
+<li><strong>Outras Atividades:</strong> executar qualquer outra ação permitida por uma habilidade ou regra.</li>
+</ul>
+<p>Normalmente, cada personagem possui apenas <strong>1 Ação por turno</strong>.</p>
+<h2 id="movimento">Movimento</h2>
+<p>O Movimento permite que o personagem se desloque pelo campo de batalha, respeitando o valor de deslocamento indicado em sua ficha.</p>
+<p>O deslocamento pode ser dividido em diferentes momentos do turno, permitindo que o personagem se movimente antes, durante ou depois de realizar sua Ação.</p>
+<p><strong>Exemplo:</strong></p>
+<ul>
+<li>O personagem se desloca alguns metros em direção a um inimigo.</li>
+<li>Realiza um ataque.</li>
+<li>Utiliza o restante de seu deslocamento para se afastar.</li>
+</ul>
+<p>O personagem não precisa utilizar todo o seu deslocamento de uma única vez, podendo distribuí-lo conforme sua estratégia.</p>
+<h2 id="acao-bonus">Ação Bônus</h2>
+<p>Algumas habilidades, talentos e magias permitem que o personagem realize uma atividade adicional chamada <strong>Ação Bônus</strong>.</p>
+<p>Cada personagem pode realizar apenas <strong>1 Ação Bônus por turno</strong>, desde que possua alguma habilidade ou efeito que permita sua utilização.</p>
+<p>Diferentemente da Ação comum, a Ação Bônus não está disponível automaticamente para todos os personagens. Sua utilização depende das condições estabelecidas pela habilidade correspondente.</p>
+<p>Caso nenhuma habilidade permita realizar uma Ação Bônus, essa categoria simplesmente não poderá ser utilizada naquele turno.</p>
+<h2 id="reacao">Reação</h2>
+<p>A Reação representa uma resposta imediata a um acontecimento específico durante o combate. Diferentemente das demais ações, ela pode ser utilizada mesmo durante o turno de outra criatura.</p>
+<p>Cada personagem possui <strong>1 Reação por rodada</strong>, recuperando sua disponibilidade no início de seu próximo turno.</p>
+<p>As Reações só podem ser utilizadas quando alguma habilidade, magia ou regra permitir sua execução, respeitando as condições estabelecidas por ela.</p>
+<h2 id="ataque-de-oportunidade">Ataque de Oportunidade</h2>
+<p>Uma criatura que se afasta do alcance corpo a corpo de um inimigo pode acabar deixando uma abertura para um ataque.</p>
+<p>Sempre que uma criatura sair voluntariamente do alcance corpo a corpo de um adversário utilizando seu Movimento, esse adversário poderá gastar sua <strong>Reação</strong> para realizar um Ataque de Oportunidade.</p>
+<p>Esse ataque é realizado imediatamente, antes que a criatura conclua seu deslocamento.</p>
+<p>Movimentos provocados por empurrões, quedas, teletransportes ou outros efeitos involuntários não provocam Ataques de Oportunidade.</p>
+<h2 id="cobertura">Cobertura</h2>
+<p>Obstáculos presentes no campo de batalha podem dificultar a realização de ataques, oferecendo proteção contra ameaças, principalmente aquelas provenientes de ataques à distância.</p>
+<p>Dependendo do obstáculo e da posição do personagem, o Mestre poderá conceder diferentes níveis de cobertura:</p>
+<ul>
+<li><strong>Meia Cobertura:</strong> concede +2 pontos de Classe de Armadura (CA).</li>
+<li><strong>Cobertura Total:</strong> impede que o personagem seja atingido diretamente por ataques que dependam de uma linha de visão desobstruída.</li>
+</ul>
+<p>Criaturas também podem servir como cobertura quando estiverem posicionadas entre o atacante e seu alvo, desde que a situação permita.</p>
+<h2 id="preparar-uma-acao">Preparar uma Ação</h2>
+<p>Em determinadas situações, pode ser mais vantajoso aguardar um acontecimento antes de realizar uma ação. Para isso, o personagem pode utilizar sua Ação para <strong>preparar uma ação</strong>.</p>
+<p>Ao fazer isso, deverá especificar qual atividade pretende realizar e qual condição deverá acontecer para que ela seja executada.</p>
+<p><strong>Exemplo:</strong></p>
+<blockquote>
+<p>&ldquo;Quando o Goblin atravessar a porta, eu realizarei um ataque contra ele.&rdquo;
+</p>
+</blockquote>
+<p>Caso a condição especificada aconteça antes do início do próximo turno do personagem, ele poderá gastar sua <strong>Reação</strong> para executar a ação preparada.</p>
+<p>Se a condição não acontecer dentro desse período, a ação preparada será perdida.</p>
+<h2 id="auxiliar">Auxiliar</h2>
+<p>Um personagem pode utilizar sua Ação para auxiliar outro participante na realização de uma tarefa.</p>
+<p>Caso o Mestre considere que a ajuda é apropriada para a situação, o aliado receberá <strong>Vantagem</strong> no próximo teste relacionado à atividade auxiliada.</p>
+<p>A ajuda deve ser compatível com a tarefa realizada, considerando a participação e as condições necessárias para que ela seja efetiva.</p>
+<h2 id="derrubar-se">Derrubar-se</h2>
+<p>Um personagem pode voluntariamente se jogar no chão, ficando na condição de caído, sem consumir seu Movimento.</p>
+<p>Enquanto estiver caído, estará sujeito aos efeitos e às limitações dessa condição.</p>
+<p>Para se levantar, deverá gastar metade de seu deslocamento disponível.</p>
+<h2 id="encerramento-da-rodada">Encerramento da Rodada</h2>
+<p>Uma rodada termina quando todas as criaturas participantes tiverem realizado seus respectivos turnos.</p>
+<p>Após o encerramento, uma nova rodada começa, seguindo a mesma ordem de Iniciativa estabelecida no início do combate.</p>
+<p>Esse processo se repete até que o conflito seja encerrado, seja pela derrota dos adversários, pela rendição, pela fuga ou por qualquer outra condição que determine o fim do combate.</p>
+        </div>
+
+        <footer class="chapter-end" aria-hidden="true">
+          <span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span>
+        </footer>
+      </article>
+
+      <nav class="chapter-nav" aria-label="Navegação entre capítulos">
+        
+        <a class="chapter-nav-link chapter-nav-link--prev" href="atributos.html" rel="prev">
+          <span class="chapter-nav-dir"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg> Capítulo anterior</span>
+          <span class="chapter-nav-title">Atributos e Perícias</span>
+        </a>
+        
+
+        
+        <a class="chapter-nav-link chapter-nav-link--next" href="armas.html" rel="next">
+          <span class="chapter-nav-dir">Próximo capítulo <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></span>
+          <span class="chapter-nav-title">Armas</span>
+        </a>
+        
+      </nav>
+
+      <p class="reader-colophon">Guia Inicial · Highest Tale</p>
+    </main>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>
+    <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</div>
+
+
+  <noscript>
+    <div class="noscript-note">Ative o JavaScript para ver os livros em 3D e navegar pela estante. Sem ele, você ainda pode abrir cada tomo diretamente.</div>
+  </noscript>
+
+  <script src="../../static/js/navigation.js" defer></script>
+  
+</body>
+</html>

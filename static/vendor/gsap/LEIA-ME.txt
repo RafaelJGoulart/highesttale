@@ -1,0 +1,14 @@
+# GSAP 3.15.1 (vendorizado)
+
+Arquivo: `gsap.min.js` (núcleo + CSSPlugin).
+
+- Origem: pacote npm `gsap@3.15.1`, arquivo `dist/gsap.min.js`.
+- SHA-256: `3D1BEA374AB1B703CC5C4105358EEC63C4465EFDC573931DC116E34A0A190C1B`
+- Site: https://gsap.com
+- Licença: licença padrão gratuita da GSAP — uso comercial permitido, incluindo os plugins
+  que antes eram exclusivos do Club GSAP (https://gsap.com/standard-license).
+- Carregado apenas na página da estante (`conteudo/templates/library.html`), com `defer`.
+  A página de leitura não carrega GSAP.
+
+Para atualizar: baixe o pacote oficial, substitua `gsap.min.js`, atualize a versão e o
+hash acima e rode a suíte de testes (`python -m unittest discover -s tests -v`).

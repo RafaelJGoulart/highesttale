@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="O alicerce de toda aventura: como nascem os heróis, como os dados decidem seu destino e como o mundo responde a cada escolha.">
+  <title>Armas · Guia Inicial · Highest Tale</title>
+
+  <link rel="preload" href="../../static/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../static/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../static/css/main.css">
+  <link rel="stylesheet" href="../../static/css/book.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    
+  </script>
+</head>
+<body class="page-book" data-page="book">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  
+<div class="reader-page theme-guiainicial" style="--book-primary: #2a1015; --book-deep: #1a060a; --book-accent: #c6c6c8; --book-thickness: 84px; --cover-title-top: 20.5%;">
+  <header class="reader-header" id="readerHeader">
+    <a class="brand brand--compact" href="../../index.html" aria-label="Highest Tale — ir para a estante">
+      <span class="brand-text">
+        <span class="brand-name">Highest <em>Tale</em></span>
+        <span class="brand-tag">Estante de RPG</span>
+      </span>
+    </a>
+
+    <div class="reader-book">
+      <span class="reader-book-sigil" aria-hidden="true">✦</span>
+      <span class="reader-book-text">
+        <span class="reader-book-name">Guia Inicial</span>
+        <span class="reader-chapter-name">Capítulo 04 · Armas</span>
+      </span>
+    </div>
+
+    <div class="reader-actions">
+      <button type="button" class="btn-toc" id="tocToggle" aria-controls="bookSidebar" aria-expanded="false">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg> <span>Índice</span>
+      </button>
+      <a class="btn-back" href="../../index.html?tomo=guiainicial" data-return-library aria-label="Voltar à estante">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+        <span class="btn-back-long">Voltar à estante</span>
+        <span class="btn-back-short" aria-hidden="true">Estante</span>
+      </a>
+    </div>
+
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  </header>
+
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+  <div class="reader-layout">
+    <aside class="book-sidebar" id="bookSidebar" aria-label="Índice de Guia Inicial">
+      <div class="sidebar-head">
+        <span class="sidebar-art" aria-hidden="true">
+          <img src="../../static/images/covers/guiainicial.svg" alt="">
+        </span>
+        <div class="sidebar-headtext">
+          <p class="sidebar-kicker">Tomo I</p>
+          <p class="sidebar-title">Guia Inicial</p>
+          <p class="sidebar-sub">4 capítulos</p>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Capítulos de Guia Inicial">
+        <p class="toc-heading"><span>Índice</span><span class="toc-rule" aria-hidden="true"></span></p>
+        <ol class="toc-list">
+          
+          <li>
+            <a class="toc-link"
+               href="introducao.html"
+               >
+              <span class="toc-num" aria-hidden="true">01</span>
+              <span class="toc-text">
+                <span class="toc-title">Introdução</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="atributos.html"
+               >
+              <span class="toc-num" aria-hidden="true">02</span>
+              <span class="toc-text">
+                <span class="toc-title">Atributos e Perícias</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="combate.html"
+               >
+              <span class="toc-num" aria-hidden="true">03</span>
+              <span class="toc-text">
+                <span class="toc-title">Combate</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link is-active"
+               href="armas.html"
+               aria-current="page">
+              <span class="toc-num" aria-hidden="true">04</span>
+              <span class="toc-text">
+                <span class="toc-title">Armas</span>
+              </span>
+            </a>
+          </li>
+          
+        </ol>
+      </nav>
+
+      <a class="sidebar-back" href="../../index.html?tomo=guiainicial">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg> Voltar à estante
+      </a>
+
+      <button type="button" class="sidebar-close" id="tocClose" aria-label="Fechar índice">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </aside>
+
+    <main class="reader-main" id="conteudo">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="../../index.html">Estante</a>
+        <span aria-hidden="true">/</span>
+        <span>Guia Inicial</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Armas</span>
+      </nav>
+
+      <article class="reading-sheet parchment" id="readingSheet"
+               data-book="guiainicial"
+               data-chapter="armas"
+               data-prev-url="combate.html"
+               data-next-url="">
+        <header class="chapter-head">
+          <p class="chapter-kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span>Capítulo 04</span>
+            <span class="kicker-line" aria-hidden="true"></span>
+          </p>
+          <h1 class="chapter-title">Armas</h1>
+          <div class="chapter-meta">
+            <span>192 palavras</span>
+          </div>
+        </header>
+
+        
+
+        
+
+        <div class="prose" id="chapterContent">
+          <h2 id="corpo-a-corpo">Corpo a Corpo</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Arma</th>
+<th>Tipo</th>
+<th>Dano</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soco/Chute</td>
+<td>Desarmada</td>
+<td>1d4</td>
+<td>Pode ser usado sem arma.</td>
+</tr>
+<tr>
+<td>Adaga</td>
+<td>Leve</td>
+<td>1d4</td>
+<td>Pode ser arremessada.</td>
+</tr>
+<tr>
+<td>Bastão</td>
+<td>Simples</td>
+<td>1d6</td>
+<td>Pode ser usado por qualquer classe.</td>
+</tr>
+<tr>
+<td>Espada Curta</td>
+<td>Leve</td>
+<td>1d6</td>
+<td>Ideal para combate ágil.</td>
+</tr>
+<tr>
+<td>Machado de Mão</td>
+<td>Leve</td>
+<td>1d6</td>
+<td>Bom para ataques rápidos.</td>
+</tr>
+<tr>
+<td>Lança</td>
+<td>Alcance</td>
+<td>1d8</td>
+<td>Permite atacar a 2 metros.</td>
+</tr>
+<tr>
+<td>Espada Longa</td>
+<td>Uma mão</td>
+<td>1d8</td>
+<td>Equilibrada entre ataque e defesa.</td>
+</tr>
+<tr>
+<td>Maça</td>
+<td>Uma mão</td>
+<td>1d8</td>
+<td>Eficaz contra armaduras.</td>
+</tr>
+<tr>
+<td>Machado de Guerra</td>
+<td>Duas mãos</td>
+<td>1d10</td>
+<td>Alto poder de impacto.</td>
+</tr>
+<tr>
+<td>Martelo de Guerra</td>
+<td>Duas mãos</td>
+<td>1d10</td>
+<td>Excelente contra estruturas.</td>
+</tr>
+<tr>
+<td>Alabarda</td>
+<td>Alcance</td>
+<td>1d10</td>
+<td>Alcance de 2 metros e grande controle.</td>
+</tr>
+<tr>
+<td>Espadão</td>
+<td>Duas mãos</td>
+<td>1d12</td>
+<td>Uma das armas mais destrutivas.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="armas-a-distancia">Armas à Distância</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Arma</th>
+<th>Dano</th>
+<th>Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Funda</td>
+<td>1d4</td>
+<td>Curto</td>
+</tr>
+<tr>
+<td>Arremesso de Adaga</td>
+<td>1d4</td>
+<td>Curto</td>
+</tr>
+<tr>
+<td>Arco Curto</td>
+<td>1d6</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Besta Leve</td>
+<td>1d8</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Arco Longo</td>
+<td>1d8</td>
+<td>Distante</td>
+</tr>
+<tr>
+<td>Besta Pesada</td>
+<td>1d10</td>
+<td>Distante</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="armas-exoticas">Armas Exóticas</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Arma</th>
+<th>Dano</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chicote</td>
+<td>1d4</td>
+<td>Alcance de 2 metros.</td>
+</tr>
+<tr>
+<td>Foice</td>
+<td>1d8</td>
+<td>Especializada em golpes amplos.</td>
+</tr>
+<tr>
+<td>Corrente</td>
+<td>1d8</td>
+<td>Pode atacar por cima de obstáculos baixos.</td>
+</tr>
+<tr>
+<td>Tridente</td>
+<td>1d8</td>
+<td>Pode ser arremessado.</td>
+</tr>
+<tr>
+<td>Katana</td>
+<td>1d10</td>
+<td>Equilibrada entre velocidade e poder.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="armas-improvisadas">Armas Improvisadas</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>Dano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garrafa</td>
+<td>1d4</td>
+</tr>
+<tr>
+<td>Cadeira</td>
+<td>1d6</td>
+</tr>
+<tr>
+<td>Pedra Grande</td>
+<td>1d6</td>
+</tr>
+<tr>
+<td>Banco</td>
+<td>1d8</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+
+        <footer class="chapter-end" aria-hidden="true">
+          <span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span>
+        </footer>
+      </article>
+
+      <nav class="chapter-nav" aria-label="Navegação entre capítulos">
+        
+        <a class="chapter-nav-link chapter-nav-link--prev" href="combate.html" rel="prev">
+          <span class="chapter-nav-dir"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg> Capítulo anterior</span>
+          <span class="chapter-nav-title">Combate</span>
+        </a>
+        
+
+        
+        <a class="chapter-nav-link chapter-nav-link--next chapter-nav-link--finish" href="../../index.html?tomo=guiainicial">
+          <span class="chapter-nav-dir">Fim do tomo <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="chapter-nav-title">Voltar à estante</span>
+        </a>
+        
+      </nav>
+
+      <p class="reader-colophon">Guia Inicial · Highest Tale</p>
+    </main>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>
+    <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</div>
+
+
+  <noscript>
+    <div class="noscript-note">Ative o JavaScript para ver os livros em 3D e navegar pela estante. Sem ele, você ainda pode abrir cada tomo diretamente.</div>
+  </noscript>
+
+  <script src="../../static/js/navigation.js" defer></script>
+  
+</body>
+</html>

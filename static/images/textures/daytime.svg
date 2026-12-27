@@ -1,0 +1,93 @@
+<svg width="1216" height="1232" viewBox="0 0 1216 1232" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Roda do dia (centro 608,608 · raio 558). O miolo é vazado pela máscara:
+         apenas a coroa de vidro (gradiente cônico + marcações horárias) e os
+         discos do sol e da lua permanecem, deixando o céu da cena visível. -->
+    <clipPath id="wheel-clip">
+      <circle cx="608" cy="608" r="558"/>
+    </clipPath>
+    <mask id="wheel-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1216" height="1232">
+      <rect width="1216" height="1232" fill="#fff"/>
+      <circle cx="608" cy="608" r="446" fill="#000"/>
+    </mask>
+    <linearGradient id="wheel-bronze" x1="0" y1="0" x2="1216" y2="1232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0d59c"/>
+      <stop offset="0.35" stop-color="#b48c54"/>
+      <stop offset="0.65" stop-color="#6f5330"/>
+      <stop offset="1" stop-color="#d5b276"/>
+    </linearGradient>
+    <radialGradient id="moon-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(608 108) scale(120 116)">
+      <stop stop-color="#dbe8ff" stop-opacity="0.6"/>
+      <stop offset="0.4" stop-color="#8fb0e0" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#3a5f96" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon-disc" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(608 108) scale(42)">
+      <stop stop-color="#fffbea"/>
+      <stop offset="0.62" stop-color="#e9e3ca"/>
+      <stop offset="1" stop-color="#b9c0c8"/>
+    </radialGradient>
+    <radialGradient id="sun-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(608 1108) scale(124 118)">
+      <stop stop-color="#fff0c0" stop-opacity="0.7"/>
+      <stop offset="0.4" stop-color="#e6b964" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#a37f38" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun-disc" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(608 1108) scale(42)">
+      <stop stop-color="#fff4c8"/>
+      <stop offset="0.6" stop-color="#f1cd6c"/>
+      <stop offset="1" stop-color="#d89a3c"/>
+    </radialGradient>
+  </defs>
+
+  <g mask="url(#wheel-mask)">
+    <g clip-path="url(#wheel-clip)">
+      <!-- coroa de vidro: ciclo de cor suave (azul de dia, âmbar nos crepúsculos, azul profundo à noite) -->
+      <g transform="matrix(0 0.558 -0.558 0 608 608)" opacity="0.62">
+        <foreignObject x="-1001.79" y="-1001.79" width="2003.58" height="2003.58">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="background:conic-gradient(from 90deg,rgba(132, 178, 222, 0.9) 0deg,rgba(132, 178, 222, 0.9) 46deg,rgba(238, 172, 112, 0.92) 80deg,rgba(196, 122, 116, 0.9) 96deg,rgba(96, 92, 140, 0.88) 112deg,rgba(30, 48, 86, 0.92) 152deg,rgba(12, 24, 52, 0.96) 180deg,rgba(30, 48, 86, 0.92) 208deg,rgba(96, 92, 140, 0.88) 248deg,rgba(196, 122, 116, 0.9) 264deg,rgba(238, 172, 112, 0.92) 280deg,rgba(132, 178, 222, 0.9) 314deg,rgba(132, 178, 222, 0.9) 360deg);height:100%;width:100%"></div>
+        </foreignObject>
+      </g>
+
+      <!-- marcações das 24 horas (maiores a cada 6 h) gravadas no vidro -->
+      <g stroke="#f3e2ba">
+        <line x1="608.0" y1="146.0" x2="608.0" y2="114.0" stroke-width="3" stroke-opacity="0.6"/>
+        <line x1="729.6" y1="154.0" x2="733.3" y2="140.5" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="843.0" y1="201.0" x2="850.0" y2="188.8" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="940.3" y1="275.7" x2="950.2" y2="265.8" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="1015.0" y1="373.0" x2="1027.2" y2="366.0" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="1062.0" y1="486.4" x2="1075.5" y2="482.7" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="1070.0" y1="608.0" x2="1102.0" y2="608.0" stroke-width="3" stroke-opacity="0.6"/>
+        <line x1="1062.0" y1="729.6" x2="1075.5" y2="733.3" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="1015.0" y1="843.0" x2="1027.2" y2="850.0" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="940.3" y1="940.3" x2="950.2" y2="950.2" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="843.0" y1="1015.0" x2="850.0" y2="1027.2" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="729.6" y1="1062.0" x2="733.3" y2="1075.5" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="608.0" y1="1070.0" x2="608.0" y2="1102.0" stroke-width="3" stroke-opacity="0.6"/>
+        <line x1="486.4" y1="1062.0" x2="482.7" y2="1075.5" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="373.0" y1="1015.0" x2="366.0" y2="1027.2" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="275.7" y1="940.3" x2="265.8" y2="950.2" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="201.0" y1="843.0" x2="188.8" y2="850.0" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="154.0" y1="729.6" x2="140.5" y2="733.3" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="146.0" y1="608.0" x2="114.0" y2="608.0" stroke-width="3" stroke-opacity="0.6"/>
+        <line x1="154.0" y1="486.4" x2="140.5" y2="482.7" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="201.0" y1="373.0" x2="188.8" y2="366.0" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="275.7" y1="275.7" x2="265.8" y2="265.8" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="373.0" y1="201.0" x2="366.0" y2="188.8" stroke-width="1.6" stroke-opacity="0.3"/>
+        <line x1="486.4" y1="154.0" x2="482.7" y2="140.5" stroke-width="1.6" stroke-opacity="0.3"/>
+      </g>
+
+      <!-- luz de vidro nas bordas do anel -->
+      <circle cx="608" cy="608" r="554" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="3"/>
+      <circle cx="608" cy="608" r="449" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+
+      <!-- lua (topo, 0 h) e sol (base) -->
+      <circle cx="608" cy="108" r="120" fill="url(#moon-glow)"/>
+      <circle cx="608" cy="108" r="42" fill="url(#moon-disc)"/>
+      <circle cx="608" cy="1108" r="124" fill="url(#sun-glow)"/>
+      <circle cx="608" cy="1108" r="42" fill="url(#sun-disc)"/>
+    </g>
+  </g>
+
+  <!-- aros de bronze: acabamento externo e interno da coroa -->
+  <circle cx="608" cy="608" r="555" fill="none" stroke="url(#wheel-bronze)" stroke-width="5" stroke-opacity="0.9"/>
+  <circle cx="608" cy="608" r="448" fill="none" stroke="url(#wheel-bronze)" stroke-width="3" stroke-opacity="0.75"/>
+</svg>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="O alicerce de toda aventura: como nascem os heróis, como os dados decidem seu destino e como o mundo responde a cada escolha.">
+  <title>Atributos e Perícias · Guia Inicial · Highest Tale</title>
+
+  <link rel="preload" href="../../static/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../static/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../static/css/main.css">
+  <link rel="stylesheet" href="../../static/css/book.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    
+  </script>
+</head>
+<body class="page-book" data-page="book">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  
+<div class="reader-page theme-guiainicial" style="--book-primary: #2a1015; --book-deep: #1a060a; --book-accent: #c6c6c8; --book-thickness: 84px; --cover-title-top: 20.5%;">
+  <header class="reader-header" id="readerHeader">
+    <a class="brand brand--compact" href="../../index.html" aria-label="Highest Tale — ir para a estante">
+      <span class="brand-text">
+        <span class="brand-name">Highest <em>Tale</em></span>
+        <span class="brand-tag">Estante de RPG</span>
+      </span>
+    </a>
+
+    <div class="reader-book">
+      <span class="reader-book-sigil" aria-hidden="true">✦</span>
+      <span class="reader-book-text">
+        <span class="reader-book-name">Guia Inicial</span>
+        <span class="reader-chapter-name">Capítulo 02 · Atributos e Perícias</span>
+      </span>
+    </div>
+
+    <div class="reader-actions">
+      <button type="button" class="btn-toc" id="tocToggle" aria-controls="bookSidebar" aria-expanded="false">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg> <span>Índice</span>
+      </button>
+      <a class="btn-back" href="../../index.html?tomo=guiainicial" data-return-library aria-label="Voltar à estante">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+        <span class="btn-back-long">Voltar à estante</span>
+        <span class="btn-back-short" aria-hidden="true">Estante</span>
+      </a>
+    </div>
+
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  </header>
+
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+  <div class="reader-layout">
+    <aside class="book-sidebar" id="bookSidebar" aria-label="Índice de Guia Inicial">
+      <div class="sidebar-head">
+        <span class="sidebar-art" aria-hidden="true">
+          <img src="../../static/images/covers/guiainicial.svg" alt="">
+        </span>
+        <div class="sidebar-headtext">
+          <p class="sidebar-kicker">Tomo I</p>
+          <p class="sidebar-title">Guia Inicial</p>
+          <p class="sidebar-sub">4 capítulos</p>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Capítulos de Guia Inicial">
+        <p class="toc-heading"><span>Índice</span><span class="toc-rule" aria-hidden="true"></span></p>
+        <ol class="toc-list">
+          
+          <li>
+            <a class="toc-link"
+               href="introducao.html"
+               >
+              <span class="toc-num" aria-hidden="true">01</span>
+              <span class="toc-text">
+                <span class="toc-title">Introdução</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link is-active"
+               href="atributos.html"
+               aria-current="page">
+              <span class="toc-num" aria-hidden="true">02</span>
+              <span class="toc-text">
+                <span class="toc-title">Atributos e Perícias</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="combate.html"
+               >
+              <span class="toc-num" aria-hidden="true">03</span>
+              <span class="toc-text">
+                <span class="toc-title">Combate</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="armas.html"
+               >
+              <span class="toc-num" aria-hidden="true">04</span>
+              <span class="toc-text">
+                <span class="toc-title">Armas</span>
+              </span>
+            </a>
+          </li>
+          
+        </ol>
+      </nav>
+
+      <a class="sidebar-back" href="../../index.html?tomo=guiainicial">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg> Voltar à estante
+      </a>
+
+      <button type="button" class="sidebar-close" id="tocClose" aria-label="Fechar índice">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </aside>
+
+    <main class="reader-main" id="conteudo">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="../../index.html">Estante</a>
+        <span aria-hidden="true">/</span>
+        <span>Guia Inicial</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Atributos e Perícias</span>
+      </nav>
+
+      <article class="reading-sheet parchment" id="readingSheet"
+               data-book="guiainicial"
+               data-chapter="atributos"
+               data-prev-url="introducao.html"
+               data-next-url="combate.html">
+        <header class="chapter-head">
+          <p class="chapter-kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span>Capítulo 02</span>
+            <span class="kicker-line" aria-hidden="true"></span>
+          </p>
+          <h1 class="chapter-title">Atributos e Perícias</h1>
+          <div class="chapter-meta">
+            <span>675 palavras</span>
+          </div>
+        </header>
+
+        
+
+        
+
+        <div class="prose" id="chapterContent">
+          <p>Os atributos são o que definem quem seu personagem é, suas características físicas, fisiológicas e até mesmo mentais.</p>
+<p>Características essas que podem ser treinadas, melhoradas ou até mesmas deixadas para trás com a jornada que o jogador/personagem decidir seguir.</p>
+<p>Cada jogador no nível 1 começa com todos os atributos com 1 ponto, juntamente 3 pontos extras para distribuir da maneira como quiser, podendo ter no máximo 3 pontos no mesmo atributo no nível inicial. Ganhando pontos extras nos níveis 3,6,9,12,15,18 e 21.</p>
+<p>Os atributos são distribuídos em 6:</p>
+<h3 id="fisicos">Físicos</h3>
+<ul>
+<li>Força</li>
+<li>Constituição</li>
+<li>Destreza</li>
+</ul>
+<h3 id="mentais">Mentais</h3>
+<ul>
+<li>Espírito</li>
+<li>Intelecto</li>
+<li>Vontade</li>
+</ul>
+<h2 id="constituicao"><strong>Constituição</strong></h2>
+<p>Atributo responsável pela saúde, defesa e resistência do personagem.
+Testes de constituição são feitos para sobreviver, para mitigar dano e para o escalonamento de vida.</p>
+<h2 id="destreza"><strong>Destreza</strong></h2>
+<p>Atributo relacionado a velocidade, manuseio de ferramentas e precisão de um personagem com alta destreza consegue se sair bem em testes acrobáticos, consegue lidar bem com arremessos e se sai bem em testes de velocidade/agilidade. </p>
+<h2 id="espirito"><strong>Espírito</strong></h2>
+<p>Principal atributo mágico, com ele é decidido o quanto de magia um personagem tem a sua disposição para usar em um combate, sua capacidade de produzir mais Mana tanto em descansos quanto durante batalhas.</p>
+<h2 id="forca">Força</h2>
+<p>Atributo feito para rolagem de combates físicos, socos, uso de armas de curto e médio alcance se utilizam desse atributo para surtirem efeito no adversário.</p>
+<h2 id="intelecto"><strong>Intelecto</strong></h2>
+<p>Mistura de mentalidade, inteligência com sabedoria, personagem que tem esse atributo alto consegue normalmente se sair bem em testes que envolvem raciocínio lógico, ter boa memória e até mesmo não sentir dificuldades em testes de conhecimentos em áreas específicas.</p>
+<h2 id="vontade"><strong>Vontade</strong></h2>
+<p>Atributo relacionado a presença e as habilidades sociais, personagens com esses atributos altos conseguem se sair bem em testes de intimidação e chamar atenção.
+É o atributo relacionado ao controle do quanto e como é percebido pelos demais.</p>
+<h1 id="pericias"><strong>Perícias</strong></h1>
+<p>As perícias representam os conhecimentos, técnicas e experiências que um personagem adquiriu ao longo de sua vida. Elas determinam sua capacidade de realizar tarefas específicas, desde escalar uma muralha até identificar uma criatura mágica ou convencer um nobre durante uma negociação.</p>
+<p>Cada perícia possui <strong>três níveis de maestria</strong>, que concedem um bônus fixo às rolagens relacionadas:</p>
+<ul>
+<li><strong>Maestria I:</strong> +5</li>
+<li><strong>Maestria II:</strong> +10</li>
+<li><strong>Maestria III:</strong> +15</li>
+</ul>
+<p>Sempre que realizar um teste utilizando uma perícia na qual possui maestria, adicione o bônus correspondente ao resultado da rolagem.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Perícia</th>
+<th>Atributo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Acrobacia</strong></td>
+<td>Destreza</td>
+<td>Saltar, equilibrar-se, cambalhotas e movimentos ágeis.</td>
+</tr>
+<tr>
+<td><strong>Adestramento</strong></td>
+<td>Espírito</td>
+<td>Domar, treinar e controlar animais e montarias.</td>
+</tr>
+<tr>
+<td><strong>Artes</strong></td>
+<td>Espírito</td>
+<td>Música, pintura, teatro, dança, poesia e outras expressões artísticas.</td>
+</tr>
+<tr>
+<td><strong>Atletismo</strong></td>
+<td>Força</td>
+<td>Escalar, nadar, correr, saltar e feitos físicos intensos.</td>
+</tr>
+<tr>
+<td>Crime</td>
+<td>Destreza</td>
+<td>Arrombar fechaduras, desarmar armadilhas e realizar pequenos furtos.</td>
+</tr>
+<tr>
+<td>Determinação</td>
+<td>Vontade</td>
+<td>Resistir a efeitos mentais, medo, ilusões e controle da mente.</td>
+</tr>
+<tr>
+<td><strong>Diplomacia</strong></td>
+<td>Vontade</td>
+<td>Negociar, convencer e mediar conflitos.</td>
+</tr>
+<tr>
+<td><strong>Enganação</strong></td>
+<td>Intelecto</td>
+<td>Mentir, blefar, disfarçar e manipular informações.</td>
+</tr>
+<tr>
+<td><strong>Fortitude</strong></td>
+<td>Constituição</td>
+<td>Resistir a venenos, doenças, fadiga e condições físicas.</td>
+</tr>
+<tr>
+<td><strong>Furtividade</strong></td>
+<td>Destreza</td>
+<td>Esconder-se, mover-se silenciosamente e evitar ser notado.</td>
+</tr>
+<tr>
+<td><strong>História</strong></td>
+<td><strong>Intelecto</strong></td>
+<td>Conhecimento sobre civilizações, reinos, guerras, linhagens nobres, eventos históricos, lendas, ruínas e personagens marcantes do passado.</td>
+</tr>
+<tr>
+<td><strong>Iniciativa</strong></td>
+<td>Destreza</td>
+<td>Determina a ordem de ação no combate.</td>
+</tr>
+<tr>
+<td><strong>Intimidação</strong></td>
+<td>Vontade</td>
+<td>Coagir e impor respeito por presença física ou ameaças.</td>
+</tr>
+<tr>
+<td><strong>Intuição</strong></td>
+<td>Espírito</td>
+<td>Perceber emoções, intenções e mentiras.</td>
+</tr>
+<tr>
+<td><strong>Investigação</strong></td>
+<td>Intelecto</td>
+<td>Encontrar pistas, analisar evidências e solucionar mistérios.</td>
+</tr>
+<tr>
+<td><strong>Luta</strong></td>
+<td>Força</td>
+<td>Combate corpo a corpo com armas ou desarmado.</td>
+</tr>
+<tr>
+<td><strong>Medicina</strong></td>
+<td>Intelecto</td>
+<td>Primeiros socorros, diagnóstico e tratamento de ferimentos.</td>
+</tr>
+<tr>
+<td><strong>Ocultismo</strong></td>
+<td>Espírito</td>
+<td>Conhecimento sobre mana, magia, rituais e criaturas sobrenaturais.</td>
+</tr>
+<tr>
+<td>Montaria</td>
+<td>Destreza</td>
+<td>Montar, controlar e realizar manobras com montarias.</td>
+</tr>
+<tr>
+<td><strong>Percepção</strong></td>
+<td>Espírito</td>
+<td>Notar sons, movimentos, armadilhas e detalhes do ambiente.</td>
+</tr>
+<tr>
+<td><strong>Pontaria</strong></td>
+<td>Destreza</td>
+<td>Ataques com arcos, bestas, armas de arremesso e projéteis mágicos.</td>
+</tr>
+<tr>
+<td><strong>Profissão</strong></td>
+<td>Intelecto</td>
+<td>Exercício de um ofício, como ferreiro, alquimista, mercador ou cozinheiro.</td>
+</tr>
+<tr>
+<td><strong>Reflexos</strong></td>
+<td>Destreza</td>
+<td>Esquivar-se de perigos repentinos e reagir rapidamente.</td>
+</tr>
+<tr>
+<td><strong>Religião</strong></td>
+<td>Intelecto</td>
+<td>Conhecimento sobre deuses, cultos, templos e tradições religiosas.</td>
+</tr>
+<tr>
+<td><strong>Sobrevivência</strong></td>
+<td>Espírito</td>
+<td>Caçar, rastrear, orientar-se e viver na natureza.</td>
+</tr>
+<tr>
+<td><strong>Tática</strong></td>
+<td>Intelecto</td>
+<td>Estratégias militares, posicionamento e liderança em combate.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A cada ponto extra de Intelecto acima do nível 3, você pode ter mais uma perícia com Maestria 1.</p>
+        </div>
+
+        <footer class="chapter-end" aria-hidden="true">
+          <span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span>
+        </footer>
+      </article>
+
+      <nav class="chapter-nav" aria-label="Navegação entre capítulos">
+        
+        <a class="chapter-nav-link chapter-nav-link--prev" href="introducao.html" rel="prev">
+          <span class="chapter-nav-dir"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg> Capítulo anterior</span>
+          <span class="chapter-nav-title">Introdução</span>
+        </a>
+        
+
+        
+        <a class="chapter-nav-link chapter-nav-link--next" href="combate.html" rel="next">
+          <span class="chapter-nav-dir">Próximo capítulo <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></span>
+          <span class="chapter-nav-title">Combate</span>
+        </a>
+        
+      </nav>
+
+      <p class="reader-colophon">Guia Inicial · Highest Tale</p>
+    </main>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>
+    <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</div>
+
+
+  <noscript>
+    <div class="noscript-note">Ative o JavaScript para ver os livros em 3D e navegar pela estante. Sem ele, você ainda pode abrir cada tomo diretamente.</div>
+  </noscript>
+
+  <script src="../../static/js/navigation.js" defer></script>
+  
+</body>
+</html>

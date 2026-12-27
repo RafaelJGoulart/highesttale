@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Um grimório de Essência bruta e disciplina arcana. Descubra os cinco elementos, as escolas de magia e os feitiços que moldaram a Era da Convergência.">
+  <title>Introdução à Magia · Grimório de Magias · Highest Tale</title>
+
+  <link rel="preload" href="../../static/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../static/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../static/css/main.css">
+  <link rel="stylesheet" href="../../static/css/book.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    
+  </script>
+</head>
+<body class="page-book" data-page="book">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  
+<div class="reader-page theme-magias" style="--book-primary: #15263f; --book-deep: #050d18; --book-accent: #cce8fe; --book-thickness: 73px; --cover-title-top: 20.5%;">
+  <header class="reader-header" id="readerHeader">
+    <a class="brand brand--compact" href="../../index.html" aria-label="Highest Tale — ir para a estante">
+      <span class="brand-text">
+        <span class="brand-name">Highest <em>Tale</em></span>
+        <span class="brand-tag">Estante de RPG</span>
+      </span>
+    </a>
+
+    <div class="reader-book">
+      <span class="reader-book-sigil" aria-hidden="true">☽</span>
+      <span class="reader-book-text">
+        <span class="reader-book-name">Grimório de Magias</span>
+        <span class="reader-chapter-name">Capítulo 01 · Introdução à Magia</span>
+      </span>
+    </div>
+
+    <div class="reader-actions">
+      <button type="button" class="btn-toc" id="tocToggle" aria-controls="bookSidebar" aria-expanded="false">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg> <span>Índice</span>
+      </button>
+      <a class="btn-back" href="../../index.html?tomo=magias" data-return-library aria-label="Voltar à estante">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+        <span class="btn-back-long">Voltar à estante</span>
+        <span class="btn-back-short" aria-hidden="true">Estante</span>
+      </a>
+    </div>
+
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  </header>
+
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+  <div class="reader-layout">
+    <aside class="book-sidebar" id="bookSidebar" aria-label="Índice de Grimório de Magias">
+      <div class="sidebar-head">
+        <span class="sidebar-art" aria-hidden="true">
+          <img src="../../static/images/covers/magias.svg" alt="">
+        </span>
+        <div class="sidebar-headtext">
+          <p class="sidebar-kicker">Tomo III</p>
+          <p class="sidebar-title">Grimório de Magias</p>
+          <p class="sidebar-sub">3 capítulos</p>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Capítulos de Grimório de Magias">
+        <p class="toc-heading"><span>Índice</span><span class="toc-rule" aria-hidden="true"></span></p>
+        <ol class="toc-list">
+          
+          <li>
+            <a class="toc-link is-active"
+               href="introducao.html"
+               aria-current="page">
+              <span class="toc-num" aria-hidden="true">01</span>
+              <span class="toc-text">
+                <span class="toc-title">Introdução à Magia</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="elementos.html"
+               >
+              <span class="toc-num" aria-hidden="true">02</span>
+              <span class="toc-text">
+                <span class="toc-title">Os Nove Elementos</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="criandomagias.html"
+               >
+              <span class="toc-num" aria-hidden="true">03</span>
+              <span class="toc-text">
+                <span class="toc-title">Criando Magias</span>
+              </span>
+            </a>
+          </li>
+          
+        </ol>
+      </nav>
+
+      <a class="sidebar-back" href="../../index.html?tomo=magias">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg> Voltar à estante
+      </a>
+
+      <button type="button" class="sidebar-close" id="tocClose" aria-label="Fechar índice">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </aside>
+
+    <main class="reader-main" id="conteudo">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="../../index.html">Estante</a>
+        <span aria-hidden="true">/</span>
+        <span>Grimório de Magias</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Introdução à Magia</span>
+      </nav>
+
+      <article class="reading-sheet parchment" id="readingSheet"
+               data-book="magias"
+               data-chapter="introducao"
+               data-prev-url=""
+               data-next-url="elementos.html">
+        <header class="chapter-head">
+          <p class="chapter-kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span>Capítulo 01</span>
+            <span class="kicker-line" aria-hidden="true"></span>
+          </p>
+          <h1 class="chapter-title">Introdução à Magia</h1>
+          <div class="chapter-meta">
+            <span>258 palavras</span>
+          </div>
+        </header>
+
+        
+
+        
+
+        <div class="prose" id="chapterContent">
+          <p>As magias dentro desse universo elas são construídas e cada personagem pode ser suas magias diferentes baseadas nas afinidades de cada classe.</p>
+<p>As magias são definidas com base nos dados que elas usam:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Dado</th>
+<th>Dado médio (custo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>D4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>D6</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D10</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D12</td>
+<td>6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>D20</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se uma magia utiliza-se de dois dados, o nivel dos dados é somado para olhar o efeito&hellip;</p>
+<h2 id="exemplo">Exemplo:</h2>
+<p>Se uma magia utiliza <strong>1d4 + 2d6</strong>, ela é considerada uma <strong>Magia de Nível 5</strong>, mesmo que, ao final, seu dano máximo ultrapasse o esperado para esse nível. O nível da magia é determinado pela soma de todos os dados utilizados para seu efeito.</p>
+<p>O custo de uma magia, por outro lado, leva em consideração <strong>todos os dados</strong> empregados em sua construção. Para isso, utiliza-se o <strong>valor médio</strong> de cada dado, sempre arredondado para baixo, e a soma desses valores determina o custo total da magia.</p>
+<p>No exemplo anterior (<strong>1d4 + 2d6</strong>), o custo total da magia é <strong>8</strong>. Dessa forma, embora ela tenha potencial para causar mais dano do que uma magia de Nível 5 que utilize apenas um único dado, esse poder adicional é compensado por um custo de mana mais elevado.</p>
+<p>As Magias são dividias em tipos principais:</p>
+<ul>
+<li>Encantamento</li>
+<li>Evocação</li>
+<li>Conjuração (não listado)</li>
+<li>Selamento (não listado)</li>
+<li>Rituais (não listado)</li>
+<li>Campos</li>
+<li>Pactos (não listado)</li>
+<li>Projétil</li>
+</ul>
+<p>Como essas magias são construídas será abordado mais para frente nesse guia. Só lembre-se de que essa lista existe, ela será util mais para frente.</p>
+        </div>
+
+        <footer class="chapter-end" aria-hidden="true">
+          <span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span>
+        </footer>
+      </article>
+
+      <nav class="chapter-nav" aria-label="Navegação entre capítulos">
+        
+        <a class="chapter-nav-link chapter-nav-link--prev chapter-nav-link--shelf" href="../../index.html?tomo=magias">
+          <span class="chapter-nav-dir"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg> Início do tomo</span>
+          <span class="chapter-nav-title">Voltar à estante</span>
+        </a>
+        
+
+        
+        <a class="chapter-nav-link chapter-nav-link--next" href="elementos.html" rel="next">
+          <span class="chapter-nav-dir">Próximo capítulo <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></span>
+          <span class="chapter-nav-title">Os Nove Elementos</span>
+        </a>
+        
+      </nav>
+
+      <p class="reader-colophon">Grimório de Magias · Highest Tale</p>
+    </main>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>
+    <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</div>
+
+
+  <noscript>
+    <div class="noscript-note">Ative o JavaScript para ver os livros em 3D e navegar pela estante. Sem ele, você ainda pode abrir cada tomo diretamente.</div>
+  </noscript>
+
+  <script src="../../static/js/navigation.js" defer></script>
+  
+</body>
+</html>

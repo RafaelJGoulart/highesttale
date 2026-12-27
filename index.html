@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Explore a estante de Highest Tale: 4 tomos interativos com lombadas em 3D, capas ilustradas e conteúdo em Markdown.">
+  <title>A Estante · Highest Tale</title>
+
+  <link rel="preload" href="static/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="static/css/main.css">
+  <link rel="stylesheet" href="static/css/library.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    
+    // Se a estante está voltando com ?tomo=, o livro pré-selecionado precisa
+    // aparecer já posicionado no primeiro paint (morph da View Transitions).
+    try {
+      if (new URLSearchParams(window.location.search).get('tomo')) {
+        document.documentElement.classList.add('is-booting');
+      }
+    } catch (error) {}
+    
+  </script>
+</head>
+<body class="page-library" data-page="library">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  
+<div class="library-page" id="libraryPage">
+  
+<div class="hall-sky" id="hallSky" aria-hidden="true">
+  <div class="sky-frame">
+    <svg class="sky-canvas" viewBox="0 0 1600 1000" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="skyFill" x1="0" y1="82" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+          <stop offset="0" style="stop-color: var(--sky-top, #050b1e)"/>
+          <stop offset="0.5" style="stop-color: var(--sky-mid, #0a1734)"/>
+          <stop offset="1" style="stop-color: var(--sky-horizon, #142a4d)"/>
+        </linearGradient>
+        <radialGradient id="skyBloom" cx="0.5" cy="0.92" r="0.72">
+          <stop offset="0" style="stop-color: var(--sky-bloom, #ffb36b); stop-opacity: var(--sky-bloom-opacity, 0)"/>
+          <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="skyGlass" cx="0.5" cy="0.44" r="0.72">
+          <stop offset="0.5" stop-color="#02050e" stop-opacity="0"/>
+          <stop offset="1" stop-color="#02050e" stop-opacity="0.46"/>
+        </radialGradient>
+        <linearGradient id="skyBeam" x1="0" y1="640" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+          <stop offset="0" style="stop-color: var(--beam-color, #9cc4ff); stop-opacity: var(--beam-opacity, 0.05)"/>
+          <stop offset="1" style="stop-color: #000000" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="skyStone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4c3c31"/>
+          <stop offset="0.5" stop-color="#2a211c"/>
+          <stop offset="1" stop-color="#120d0b"/>
+        </linearGradient>
+        <linearGradient id="skyStoneInner" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6a5747"/>
+          <stop offset="0.5" stop-color="#3a2e26"/>
+          <stop offset="1" stop-color="#19120f"/>
+        </linearGradient>
+        <linearGradient id="skyMolding" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5b3b22"/>
+          <stop offset="0.35" stop-color="#2d1c11"/>
+          <stop offset="1" stop-color="#0d0806"/>
+        </linearGradient>
+        <clipPath id="skyApertureClip">
+          <path d="M642 640 L642 286 Q642 160 800 82 Q958 160 958 286 L958 640 Z"/>
+        </clipPath>
+        <filter id="skyCloudBlur" x="-40%" y="-80%" width="180%" height="260%">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
+      </defs>
+
+      <!-- moldura de pedra do arco gótico -->
+      <path d="M588 676 L588 282 Q588 112 800 24 Q1012 112 1012 282 L1012 676 Z" fill="url(#skyStoneInner)" stroke="#0a0705" stroke-width="5"/>
+      <path d="M606 664 L606 286 Q606 132 800 48 Q994 132 994 286 L994 664 Z" fill="url(#skyStone)" stroke="#7a634d" stroke-width="2" opacity="0.9"/>
+
+      <!-- céu visto através do vitral -->
+      <g clip-path="url(#skyApertureClip)">
+        <rect x="642" y="82" width="316" height="558" fill="url(#skyFill)"/>
+        <rect x="642" y="82" width="316" height="558" fill="url(#skyBloom)"/>
+
+        <g class="sky-stars" fill="#f6f1dc" style="opacity: var(--sky-stars, 0.95)">
+          <circle class="sky-star" cx="841" cy="234" r="1.6" opacity="0.63" style="animation-delay:-1.6s"/>
+          <circle class="sky-star" cx="767" cy="240" r="0.9" opacity="0.47" style="animation-delay:-2.3s"/>
+          <circle class="sky-star" cx="820" cy="241" r="1.3" opacity="0.47" style="animation-delay:-3.1s"/>
+          <circle class="sky-star" cx="757" cy="256" r="0.6" opacity="0.49" style="animation-delay:-1.9s"/>
+          <circle class="sky-star" cx="880" cy="258" r="0.6" opacity="0.55" style="animation-delay:-0.2s"/>
+          <circle class="sky-star" cx="863" cy="264" r="0.9" opacity="0.86" style="animation-delay:-1.0s"/>
+          <circle class="sky-star" cx="798" cy="268" r="1.0" opacity="0.51" style="animation-delay:-3.0s"/>
+          <circle class="sky-star" cx="771" cy="270" r="0.7" opacity="0.54" style="animation-delay:-3.1s"/>
+          <circle class="sky-star" cx="889" cy="278" r="1.3" opacity="0.94" style="animation-delay:-1.3s"/>
+          <circle class="sky-star" cx="868" cy="287" r="0.9" opacity="0.76" style="animation-delay:-0.8s"/>
+          <circle class="sky-star" cx="718" cy="288" r="0.6" opacity="0.5" style="animation-delay:-1.7s"/>
+          <circle class="sky-star" cx="903" cy="292" r="0.9" opacity="0.85" style="animation-delay:-1.2s"/>
+          <circle class="sky-star" cx="780" cy="294" r="1.1" opacity="0.93" style="animation-delay:-1.2s"/>
+          <circle class="sky-star" cx="795" cy="299" r="0.9" opacity="0.48" style="animation-delay:-3.2s"/>
+          <circle class="sky-star" cx="698" cy="307" r="1.0" opacity="0.89" style="animation-delay:-0.7s"/>
+          <circle class="sky-star" cx="917" cy="313" r="1.0" opacity="0.49" style="animation-delay:-3.6s"/>
+          <circle class="sky-star" cx="735" cy="313" r="0.8" opacity="0.58" style="animation-delay:-4.0s"/>
+          <circle class="sky-star" cx="780" cy="323" r="1.0" opacity="0.73" style="animation-delay:-1.3s"/>
+          <circle class="sky-star" cx="703" cy="328" r="0.9" opacity="0.64" style="animation-delay:-1.8s"/>
+          <circle class="sky-star" cx="865" cy="329" r="1.1" opacity="0.62" style="animation-delay:-2.6s"/>
+          <circle class="sky-star" cx="738" cy="329" r="1.6" opacity="0.89" style="animation-delay:-1.1s"/>
+          <circle class="sky-star" cx="770" cy="339" r="1.1" opacity="0.75" style="animation-delay:-2.1s"/>
+          <circle class="sky-star" cx="751" cy="341" r="0.7" opacity="0.8" style="animation-delay:-3.0s"/>
+          <circle class="sky-star" cx="794" cy="344" r="0.6" opacity="0.82" style="animation-delay:-2.8s"/>
+          <circle class="sky-star" cx="728" cy="347" r="1.3" opacity="0.84" style="animation-delay:-2.1s"/>
+          <circle class="sky-star" cx="819" cy="347" r="1.6" opacity="0.59" style="animation-delay:-2.5s"/>
+          <circle class="sky-star" cx="897" cy="364" r="1.3" opacity="0.65" style="animation-delay:-2.4s"/>
+          <circle class="sky-star" cx="799" cy="367" r="0.7" opacity="0.87" style="animation-delay:-0.2s"/>
+          <circle class="sky-star" cx="782" cy="372" r="0.7" opacity="0.92" style="animation-delay:-1.5s"/>
+          <circle class="sky-star" cx="835" cy="374" r="0.7" opacity="0.9" style="animation-delay:-0.9s"/>
+          <circle class="sky-star" cx="761" cy="391" r="1.3" opacity="0.47" style="animation-delay:-1.3s"/>
+          <circle class="sky-star" cx="809" cy="393" r="0.6" opacity="0.49" style="animation-delay:-3.2s"/>
+          <circle class="sky-star" cx="748" cy="399" r="0.7" opacity="0.71" style="animation-delay:-3.3s"/>
+          <circle class="sky-star" cx="907" cy="400" r="1.1" opacity="0.49" style="animation-delay:-3.6s"/>
+        </g>
+
+        <g class="sky-clouds" fill="var(--cloud-color, #7d95c4)" style="opacity: var(--cloud-opacity, 0.16)">
+          <g class="sky-cloud sky-cloud--a" filter="url(#skyCloudBlur)">
+            <ellipse cx="760" cy="292" rx="54" ry="12"/>
+            <ellipse cx="792" cy="281" rx="34" ry="11"/>
+            <ellipse cx="733" cy="283" rx="26" ry="8"/>
+          </g>
+          <g class="sky-cloud sky-cloud--b" filter="url(#skyCloudBlur)">
+            <ellipse cx="856" cy="366" rx="46" ry="10"/>
+            <ellipse cx="884" cy="357" rx="28" ry="9"/>
+            <ellipse cx="832" cy="359" rx="20" ry="7"/>
+          </g>
+          <g class="sky-cloud sky-cloud--c" filter="url(#skyCloudBlur)">
+            <ellipse cx="742" cy="424" rx="44" ry="9"/>
+            <ellipse cx="770" cy="416" rx="24" ry="8"/>
+          </g>
+        </g>
+
+        <g class="sky-hills">
+          <path d="M642 556 Q706 512 772 542 Q838 506 900 538 Q932 522 958 540 L958 640 L642 640 Z" fill="var(--hill-far, #0a1730)"/>
+          <path d="M642 590 Q722 548 800 576 Q878 546 958 584 L958 640 L642 640 Z" fill="var(--hill-near, #050b1a)"/>
+        </g>
+
+        <rect x="642" y="82" width="316" height="558" fill="url(#skyGlass)"/>
+      </g>
+
+      <!-- contorno interno do arco e parapeito -->
+      <path d="M642 640 L642 286 Q642 160 800 82 Q958 160 958 286 L958 640" fill="none" stroke="#0a0705" stroke-width="4"/>
+
+      <!-- assento de pedra da rosácea: a roda do dia encaixa neste óculo -->
+      <circle cx="800" cy="330" r="147" fill="none" stroke="#0d0907" stroke-width="11"/>
+      <circle cx="800" cy="330" r="153" fill="none" stroke="#7a634d" stroke-width="1.5" opacity="0.5"/>
+      <circle cx="800" cy="330" r="142" fill="none" stroke="#070504" stroke-width="2" opacity="0.85"/>
+
+      <path d="M600 660 L1000 660 L1020 690 L580 690 Z" fill="url(#skyMolding)" stroke="#0a0705" stroke-width="3"/>
+      <path d="M612 676 L988 676" stroke="#a57b47" stroke-width="1.5" opacity="0.4"/>
+
+      <!-- feixe de luz da janela sobre o piso -->
+      <polygon class="sky-beam" points="642,640 958,640 1120,1000 480,1000" fill="url(#skyBeam)" style="mix-blend-mode: screen"/>
+    </svg>
+
+    <div class="sky-wheel">
+      <div class="sky-wheel-rotor">
+        <img src="static/images/textures/daytime.svg" alt="" width="1216" height="1232" draggable="false">
+      </div>
+    </div>
+  </div>
+</div>
+  <div class="hall-grade" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Highest Tale — início">
+      <span class="brand-text">
+        <span class="brand-name">Highest <em>Tale</em></span>
+        <span class="brand-tag">Biblioteca interativa · RPG de mesa</span>
+      </span>
+    </a>
+
+    <div class="header-rule" aria-hidden="true"><span></span><svg class="icon header-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span></div>
+
+    <p class="header-motto">4 tomos. Um mundo inteiro.</p>
+
+    <div class="header-meta" aria-label="Resumo do acervo">
+      <span class="meta-item"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 4.9 7 4.6 3.5 5.3v12.4c3.5-.7 6.5-.4 8.5 1.3 2-1.7 5-2 8.5-1.3V5.3C17 4.6 14 4.9 12 6.6z"/><path d="M12 6.6V19"/></svg> 4 tomos</span>
+      <span class="meta-dot" aria-hidden="true">✦</span>
+      <span class="meta-item">14 capítulos</span>
+    </div>
+  </header>
+
+  <main class="library-stage" id="conteudo">
+    <div class="stage-atmosphere" aria-hidden="true">
+      <span class="stage-glow stage-glow--left"></span>
+      <span class="stage-glow stage-glow--right"></span>
+      <span class="dust dust--1"></span>
+      <span class="dust dust--2"></span>
+      <span class="dust dust--3"></span>
+      <span class="dust dust--4"></span>
+      <span class="dust dust--5"></span>
+      <span class="dust dust--6"></span>
+    </div>
+
+    <section class="shelf-zone" aria-label="Estante de livros">
+      <div class="shelf-scene" id="shelfScene">
+        <div class="empty-alcove" id="emptyAlcove">
+          <p class="empty-title">A estante aguarda</p>
+          <p class="empty-text">Escolha um tomo para revelar sua capa</p>
+        </div>
+
+        <button type="button" class="nav-arrow nav-arrow--prev" id="prevBook" aria-label="Livro anterior" title="Livro anterior (←)">
+          <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+          <span class="nav-arrow-label">Anterior</span>
+        </button>
+
+        <div class="shelf-row" id="shelfRow">
+          
+          <div class="book-slot theme-guiainicial" data-slot="0" data-book="guiainicial" style="--book-primary: #2a1015; --book-deep: #1a060a; --book-accent: #c6c6c8; --book-thickness: 84px; --cover-title-top: 20.5%;">
+            <span class="slot-shadow" aria-hidden="true"></span>
+            <a class="book"
+               href="livro/guiainicial/introducao.html"
+               data-book="guiainicial"
+               data-index="0"
+               aria-label="Guia Inicial"
+               draggable="false">
+              <span class="book-face book-back" aria-hidden="true"></span>
+              <span class="book-face book-pages" aria-hidden="true"></span>
+              <span class="book-face book-spine" aria-hidden="true"><span class="spine-cap spine-cap-top" aria-hidden="true"></span>
+<span class="spine-symbol" aria-hidden="true">✦</span>
+<span class="spine-title">Guia Inicial</span>
+<span class="spine-ornament" aria-hidden="true">✦</span>
+<span class="spine-numeral" aria-hidden="true">I</span>
+<span class="spine-cap spine-cap-bottom" aria-hidden="true"></span></span>
+              <span class="book-face book-edge" aria-hidden="true"></span>
+              <span class="book-face book-front cover" aria-hidden="true"><img class="cover-art" src="static/images/covers/guiainicial.svg" alt="" draggable="false">
+<span class="cover-sheen" aria-hidden="true"></span>
+<span class="cover-title"><span class="cover-title-line">Guia</span><span class="cover-title-line is-last">Inicial</span></span></span>
+            </a>
+          </div>
+          
+          <div class="book-slot theme-classes" data-slot="1" data-book="classes" style="--book-primary: #0e2f1f; --book-deep: #02140c; --book-accent: #cdffdf; --book-thickness: 58px; --cover-title-top: 20.5%;">
+            <span class="slot-shadow" aria-hidden="true"></span>
+            <a class="book"
+               href="livro/classes/introducao.html"
+               data-book="classes"
+               data-index="1"
+               aria-label="Livro de Classes"
+               draggable="false">
+              <span class="book-face book-back" aria-hidden="true"></span>
+              <span class="book-face book-pages" aria-hidden="true"></span>
+              <span class="book-face book-spine" aria-hidden="true"><span class="spine-cap spine-cap-top" aria-hidden="true"></span>
+<span class="spine-symbol" aria-hidden="true">⚔</span>
+<span class="spine-title">Livro de Classes</span>
+<span class="spine-ornament" aria-hidden="true">✦</span>
+<span class="spine-numeral" aria-hidden="true">II</span>
+<span class="spine-cap spine-cap-bottom" aria-hidden="true"></span></span>
+              <span class="book-face book-edge" aria-hidden="true"></span>
+              <span class="book-face book-front cover" aria-hidden="true"><img class="cover-art" src="static/images/covers/classes.svg" alt="" draggable="false">
+<span class="cover-sheen" aria-hidden="true"></span>
+<span class="cover-title"><span class="cover-title-line">Livro de</span><span class="cover-title-line is-last">Classes</span></span></span>
+            </a>
+          </div>
+          
+          <div class="book-slot theme-magias" data-slot="2" data-book="magias" style="--book-primary: #15263f; --book-deep: #050d18; --book-accent: #cce8fe; --book-thickness: 73px; --cover-title-top: 20.5%;">
+            <span class="slot-shadow" aria-hidden="true"></span>
+            <a class="book"
+               href="livro/magias/introducao.html"
+               data-book="magias"
+               data-index="2"
+               aria-label="Grimório de Magias"
+               draggable="false">
+              <span class="book-face book-back" aria-hidden="true"></span>
+              <span class="book-face book-pages" aria-hidden="true"></span>
+              <span class="book-face book-spine" aria-hidden="true"><span class="spine-cap spine-cap-top" aria-hidden="true"></span>
+<span class="spine-symbol" aria-hidden="true">☽</span>
+<span class="spine-title">Grimório de Magias</span>
+<span class="spine-ornament" aria-hidden="true">✦</span>
+<span class="spine-numeral" aria-hidden="true">III</span>
+<span class="spine-cap spine-cap-bottom" aria-hidden="true"></span></span>
+              <span class="book-face book-edge" aria-hidden="true"></span>
+              <span class="book-face book-front cover" aria-hidden="true"><img class="cover-art" src="static/images/covers/magias.svg" alt="" draggable="false">
+<span class="cover-sheen" aria-hidden="true"></span>
+<span class="cover-title"><span class="cover-title-line">Grimório de</span><span class="cover-title-line is-last">Magias</span></span></span>
+            </a>
+          </div>
+          
+          <div class="book-slot theme-bestiario" data-slot="3" data-book="bestiario" style="--book-primary: #737172; --book-deep: #3A3A3A; --book-accent: #FCFBE7; --book-thickness: 46px;">
+            <span class="slot-shadow" aria-hidden="true"></span>
+            <a class="book"
+               href="#"
+               data-book="bestiario"
+               data-index="3"
+               aria-label="Bestas da nossa dimensão"
+               draggable="false">
+              <span class="book-face book-back" aria-hidden="true"></span>
+              <span class="book-face book-pages" aria-hidden="true"></span>
+              <span class="book-face book-spine" aria-hidden="true"><span class="spine-cap spine-cap-top" aria-hidden="true"></span>
+<span class="spine-symbol" aria-hidden="true">◆</span>
+<span class="spine-title">Bestas da nossa dimensão</span>
+<span class="spine-ornament" aria-hidden="true">✦</span>
+<span class="spine-numeral" aria-hidden="true">IV</span>
+<span class="spine-cap spine-cap-bottom" aria-hidden="true"></span></span>
+              <span class="book-face book-edge" aria-hidden="true"></span>
+              <span class="book-face book-front cover" aria-hidden="true"><img class="cover-art" src="static/images/covers/bestiario.svg" alt="" draggable="false">
+<span class="cover-sheen" aria-hidden="true"></span>
+<span class="cover-title"><span class="cover-title-line">Bestas da nossa</span><span class="cover-title-line is-last">dimensão</span></span></span>
+            </a>
+          </div>
+          
+        </div>
+
+        <button type="button" class="nav-arrow nav-arrow--next" id="nextBook" aria-label="Próximo livro" title="Próximo livro (→)">
+          <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15.5"/><path d="M13.5 6l6 6-6 6"/><path d="M4 12l2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+          <span class="nav-arrow-label">Próximo</span>
+        </button>
+
+        <div class="shelf-board" aria-hidden="true">
+          <span class="board-top"></span>
+          <span class="board-face"></span>
+          <span class="board-inlay"></span>
+          <span class="board-bracket board-bracket--left"></span>
+          <span class="board-bracket board-bracket--right"></span>
+        </div>
+
+        <p class="scene-hint" id="sceneHint">Passe o cursor sobre as lombadas · clique ou use as setas</p>
+        <p class="swipe-hint" aria-hidden="true">Arraste para o lado para navegar</p>
+      </div>
+
+      <div class="mobile-rail" id="mobileRail" role="group" aria-label="Lombadas da estante">
+        
+        <button type="button"
+                class="rail-spine theme-guiainicial"
+                data-rail="0"
+                aria-label="Selecionar Guia Inicial"
+                aria-pressed="false"
+                style="--book-primary: #2a1015; --book-deep: #1a060a; --book-accent: #c6c6c8; --book-thickness: 84px; --cover-title-top: 20.5%;">
+          <span class="rail-symbol" aria-hidden="true">✦</span>
+          <span class="rail-title">Guia</span>
+          <span class="rail-numeral" aria-hidden="true">I</span>
+        </button>
+        
+        <button type="button"
+                class="rail-spine theme-classes"
+                data-rail="1"
+                aria-label="Selecionar Livro de Classes"
+                aria-pressed="false"
+                style="--book-primary: #0e2f1f; --book-deep: #02140c; --book-accent: #cdffdf; --book-thickness: 58px; --cover-title-top: 20.5%;">
+          <span class="rail-symbol" aria-hidden="true">⚔</span>
+          <span class="rail-title">Classes</span>
+          <span class="rail-numeral" aria-hidden="true">II</span>
+        </button>
+        
+        <button type="button"
+                class="rail-spine theme-magias"
+                data-rail="2"
+                aria-label="Selecionar Grimório de Magias"
+                aria-pressed="false"
+                style="--book-primary: #15263f; --book-deep: #050d18; --book-accent: #cce8fe; --book-thickness: 73px; --cover-title-top: 20.5%;">
+          <span class="rail-symbol" aria-hidden="true">☽</span>
+          <span class="rail-title">Magias</span>
+          <span class="rail-numeral" aria-hidden="true">III</span>
+        </button>
+        
+        <button type="button"
+                class="rail-spine theme-bestiario"
+                data-rail="3"
+                aria-label="Selecionar Bestas da nossa dimensão"
+                aria-pressed="false"
+                style="--book-primary: #737172; --book-deep: #3A3A3A; --book-accent: #FCFBE7; --book-thickness: 46px;">
+          <span class="rail-symbol" aria-hidden="true">◆</span>
+          <span class="rail-title">Bestiario</span>
+          <span class="rail-numeral" aria-hidden="true">IV</span>
+        </button>
+        
+      </div>
+    </section>
+
+    <aside class="book-info parchment" id="bookInfo" aria-live="polite" aria-atomic="true" aria-label="Ficha do tomo selecionado">
+      <article class="info-empty" data-info="empty">
+        <p class="info-kicker"><span>Acervo</span><span class="info-kicker-dot" aria-hidden="true">✦</span><span>Ordem do Corvo Dourado</span></p>
+        <h2 class="info-title">4 tomos.<br><em>Um mundo inteiro.</em></h2>
+        <p class="info-lead">Reunidos pela Ordem do Corvo Dourado depois da Era da Convergência, estes volumes guardam as leis, as criaturas, os feitiços e os segredos de Highest Tale. Escolha um tomo na estante e deixe que ele revele sua capa.</p>
+
+        <div class="info-divider" aria-hidden="true"><span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span></div>
+
+        <ol class="info-steps">
+          <li>
+            <span class="step-num" aria-hidden="true">I</span>
+            <span><strong>Desperte a capa.</strong> Passe o cursor ou toque em uma lombada.</span>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">II</span>
+            <span><strong>Percorra a estante.</strong> Use as setas, os botões laterais ou arraste para o lado.</span>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">III</span>
+            <span><strong>Abra o tomo.</strong> Clique na capa revelada para entrar na leitura.</span>
+          </li>
+        </ol>
+
+        <p class="info-footnote">“Quem começa pelo centro não entende a viagem.”<span>— Primeiro parágrafo do Compêndio</span></p>
+      </article>
+
+      
+      <article class="info-book" data-info="guiainicial" style="--book-primary: #2a1015; --book-deep: #1a060a; --book-accent: #c6c6c8; --book-thickness: 84px; --cover-title-top: 20.5%;" hidden>
+        <p class="info-kicker"><span>Tomo I</span></p>
+        <h2 class="info-title">Guia Inicial</h2>
+        <p class="info-lead">O alicerce de toda aventura: como nascem os heróis, como os dados decidem seu destino e como o mundo responde a cada escolha.</p>
+
+        <div class="info-stats">
+          
+          <span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5a2.5 2.5 0 0 1 2.5 2.5v12.5H7.5A2.5 2.5 0 0 1 5 17z"/><path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H19"/><path d="M9 8.5h6M9 11.5h4"/></svg> 4 capítulos</span>
+          
+        </div>
+
+        <div class="info-divider" aria-hidden="true"><span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span></div>
+
+        
+        <h3 class="info-heading">No interior</h3>
+        <ol class="info-chapters">
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">01</span>
+            <span class="chapter-name">Introdução</span>
+          </li>
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">02</span>
+            <span class="chapter-name">Atributos e Perícias</span>
+          </li>
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">03</span>
+            <span class="chapter-name">Combate</span>
+          </li>
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">04</span>
+            <span class="chapter-name">Armas</span>
+          </li>
+          
+          
+        </ol>
+
+        <a class="btn-open" href="livro/guiainicial/introducao.html" data-open-book>
+          <span>Abrir o tomo</span>
+          <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15.5"/><path d="M13.5 6l6 6-6 6"/><path d="M4 12l2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <p class="info-hint"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg> Clique novamente na capa para abrir</p>
+        
+      </article>
+      
+      <article class="info-book" data-info="classes" style="--book-primary: #0e2f1f; --book-deep: #02140c; --book-accent: #cdffdf; --book-thickness: 58px; --cover-title-top: 20.5%;" hidden>
+        <p class="info-kicker"><span>Tomo II</span></p>
+        <h2 class="info-title">Livro de Classes</h2>
+        <p class="info-lead">Guerreiro, Ladino, Arcanista, Sacerdote e Patrulheiro: cinco caminhos para enfrentar o perigo, com suas habilidades, treinos e estilos de jogo.</p>
+
+        <div class="info-stats">
+          
+          <span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5a2.5 2.5 0 0 1 2.5 2.5v12.5H7.5A2.5 2.5 0 0 1 5 17z"/><path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H19"/><path d="M9 8.5h6M9 11.5h4"/></svg> 7 capítulos</span>
+          
+        </div>
+
+        <div class="info-divider" aria-hidden="true"><span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span></div>
+
+        
+        <h3 class="info-heading">No interior</h3>
+        <ol class="info-chapters">
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">01</span>
+            <span class="chapter-name">Introdução para as Classes</span>
+          </li>
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">02</span>
+            <span class="chapter-name">Lutador</span>
+          </li>
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">03</span>
+            <span class="chapter-name">Tanque</span>
+          </li>
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">04</span>
+            <span class="chapter-name">Atirador</span>
+          </li>
+          
+          
+          <li class="more-chapters">+ 3 capítulos neste tomo</li>
+          
+        </ol>
+
+        <a class="btn-open" href="livro/classes/introducao.html" data-open-book>
+          <span>Abrir o tomo</span>
+          <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15.5"/><path d="M13.5 6l6 6-6 6"/><path d="M4 12l2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <p class="info-hint"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg> Clique novamente na capa para abrir</p>
+        
+      </article>
+      
+      <article class="info-book" data-info="magias" style="--book-primary: #15263f; --book-deep: #050d18; --book-accent: #cce8fe; --book-thickness: 73px; --cover-title-top: 20.5%;" hidden>
+        <p class="info-kicker"><span>Tomo III</span></p>
+        <h2 class="info-title">Grimório de Magias</h2>
+        <p class="info-lead">Um grimório de Essência bruta e disciplina arcana. Descubra os cinco elementos, as escolas de magia e os feitiços que moldaram a Era da Convergência.</p>
+
+        <div class="info-stats">
+          
+          <span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5a2.5 2.5 0 0 1 2.5 2.5v12.5H7.5A2.5 2.5 0 0 1 5 17z"/><path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H19"/><path d="M9 8.5h6M9 11.5h4"/></svg> 3 capítulos</span>
+          
+        </div>
+
+        <div class="info-divider" aria-hidden="true"><span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span></div>
+
+        
+        <h3 class="info-heading">No interior</h3>
+        <ol class="info-chapters">
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">01</span>
+            <span class="chapter-name">Introdução à Magia</span>
+          </li>
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">02</span>
+            <span class="chapter-name">Os Nove Elementos</span>
+          </li>
+          
+          <li>
+            <span class="chapter-num" aria-hidden="true">03</span>
+            <span class="chapter-name">Criando Magias</span>
+          </li>
+          
+          
+        </ol>
+
+        <a class="btn-open" href="livro/magias/introducao.html" data-open-book>
+          <span>Abrir o tomo</span>
+          <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15.5"/><path d="M13.5 6l6 6-6 6"/><path d="M4 12l2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <p class="info-hint"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg> Clique novamente na capa para abrir</p>
+        
+      </article>
+      
+      <article class="info-book" data-info="bestiario" style="--book-primary: #737172; --book-deep: #3A3A3A; --book-accent: #FCFBE7; --book-thickness: 46px;" hidden>
+        <p class="info-kicker"><span>Tomo IV</span></p>
+        <h2 class="info-title">Bestas da nossa dimensão</h2>
+        <p class="info-lead">Criaturas que habitam Aetherion depois da Convergência: seus hábitos, seus domínios e os perigos que espreitam além dos muros.</p>
+
+        <div class="info-stats">
+          
+          <span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5c-4.2.3-8.4 2-10.8 4.4-2 2-2.7 4.8-2.2 7.8l-2 2.3"/><path d="M19.5 4.5c-.3 4.2-2 8.4-4.4 10.8-2 2-4.8 2.7-7.8 2.2"/><path d="M8.5 15.5l5-5"/></svg> Em preparação</span>
+          
+        </div>
+
+        <div class="info-divider" aria-hidden="true"><span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span></div>
+
+        
+        <p class="info-hint"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg> Este tomo ainda não tem capítulos.</p>
+        
+      </article>
+      
+    </aside>
+  </main>
+
+  <div class="hall-tint" aria-hidden="true"></div>
+  <div class="page-veil" id="pageVeil" aria-hidden="true"></div>
+</div>
+
+
+  <noscript>
+    <div class="noscript-note">Ative o JavaScript para ver os livros em 3D e navegar pela estante. Sem ele, você ainda pode abrir cada tomo diretamente.</div>
+  </noscript>
+
+  <script src="static/js/navigation.js" defer></script>
+  
+
+<script src="static/js/daytime.js"></script>
+<script src="static/js/shelf-geometry.js"></script>
+<script>
+  /* Pré-seleção via ?tomo= antes do primeiro paint.
+     Repete o essencial de updateInfo/updateRail para o livro voltar da leitura
+     já no centro da cena — condição para o morph da View Transitions capturar
+     a capa na posição final. library.js assume esse estado na inicialização. */
+  (function () {
+    'use strict';
+    var tomo = null;
+    try {
+      tomo = new URLSearchParams(window.location.search).get('tomo');
+    } catch (error) {}
+    if (!tomo) return;
+
+    var scene = document.getElementById('shelfScene');
+    var row = document.getElementById('shelfRow');
+    if (!scene || !row) return;
+
+    var slots = Array.prototype.slice.call(row.querySelectorAll('.book-slot'));
+    var index = -1;
+    for (var i = 0; i < slots.length; i++) {
+      if (slots[i].dataset.book === tomo) { index = i; break; }
+    }
+    if (index < 0) return;
+
+    var slot = slots[index];
+    slot.classList.add('is-selected', 'is-vt-target');
+    scene.classList.add('has-selection');
+
+    var infoPanel = document.getElementById('bookInfo');
+    if (infoPanel) {
+      var empty = infoPanel.querySelector('[data-info="empty"]');
+      if (empty) empty.hidden = true;
+      var articles = infoPanel.querySelectorAll('.info-book');
+      for (var a = 0; a < articles.length; a++) {
+        articles[a].hidden = articles[a].dataset.info !== tomo;
+      }
+      var primary = slot.style.getPropertyValue('--book-primary').trim();
+      if (primary) infoPanel.style.setProperty('--info-accent', primary);
+      infoPanel.scrollTop = 0;
+    }
+
+    var rail = document.getElementById('mobileRail');
+    if (rail) {
+      var railButtons = rail.querySelectorAll('.rail-spine');
+      for (var r = 0; r < railButtons.length; r++) {
+        railButtons[r].setAttribute('aria-pressed', r === index ? 'true' : 'false');
+      }
+    }
+
+    var hint = document.getElementById('sceneHint');
+    if (hint) {
+      var bookLink = slot.querySelector('.book');
+      var hasContent = bookLink && bookLink.getAttribute('href') !== '#';
+      hint.textContent = hasContent
+        ? 'Clique na capa para abrir o tomo · setas para trocar de livro'
+        : 'Tomo em preparação · setas para trocar de livro';
+    }
+
+    if (window.BiblioShelfGeometry && typeof window.BiblioShelfGeometry.measureFlights === 'function') {
+      window.BiblioShelfGeometry.measureFlights(
+        scene,
+        slots,
+        window.matchMedia('(max-width: 980px)').matches
+      );
+    }
+  })();
+</script>
+<script src="static/vendor/gsap/gsap.min.js" defer></script>
+<script src="static/js/library.js" defer></script>
+
+</body>
+</html>

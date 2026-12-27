@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Um grimório de Essência bruta e disciplina arcana. Descubra os cinco elementos, as escolas de magia e os feitiços que moldaram a Era da Convergência.">
+  <title>Criando Magias · Grimório de Magias · Highest Tale</title>
+
+  <link rel="preload" href="../../static/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../static/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../../static/css/main.css">
+  <link rel="stylesheet" href="../../static/css/book.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    
+  </script>
+</head>
+<body class="page-book" data-page="book">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  
+<div class="reader-page theme-magias" style="--book-primary: #15263f; --book-deep: #050d18; --book-accent: #cce8fe; --book-thickness: 73px; --cover-title-top: 20.5%;">
+  <header class="reader-header" id="readerHeader">
+    <a class="brand brand--compact" href="../../index.html" aria-label="Highest Tale — ir para a estante">
+      <span class="brand-text">
+        <span class="brand-name">Highest <em>Tale</em></span>
+        <span class="brand-tag">Estante de RPG</span>
+      </span>
+    </a>
+
+    <div class="reader-book">
+      <span class="reader-book-sigil" aria-hidden="true">☽</span>
+      <span class="reader-book-text">
+        <span class="reader-book-name">Grimório de Magias</span>
+        <span class="reader-chapter-name">Capítulo 03 · Criando Magias</span>
+      </span>
+    </div>
+
+    <div class="reader-actions">
+      <button type="button" class="btn-toc" id="tocToggle" aria-controls="bookSidebar" aria-expanded="false">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h11"/></svg> <span>Índice</span>
+      </button>
+      <a class="btn-back" href="../../index.html?tomo=magias" data-return-library aria-label="Voltar à estante">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg>
+        <span class="btn-back-long">Voltar à estante</span>
+        <span class="btn-back-short" aria-hidden="true">Estante</span>
+      </a>
+    </div>
+
+    <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  </header>
+
+  <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+  <div class="reader-layout">
+    <aside class="book-sidebar" id="bookSidebar" aria-label="Índice de Grimório de Magias">
+      <div class="sidebar-head">
+        <span class="sidebar-art" aria-hidden="true">
+          <img src="../../static/images/covers/magias.svg" alt="">
+        </span>
+        <div class="sidebar-headtext">
+          <p class="sidebar-kicker">Tomo III</p>
+          <p class="sidebar-title">Grimório de Magias</p>
+          <p class="sidebar-sub">3 capítulos</p>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Capítulos de Grimório de Magias">
+        <p class="toc-heading"><span>Índice</span><span class="toc-rule" aria-hidden="true"></span></p>
+        <ol class="toc-list">
+          
+          <li>
+            <a class="toc-link"
+               href="introducao.html"
+               >
+              <span class="toc-num" aria-hidden="true">01</span>
+              <span class="toc-text">
+                <span class="toc-title">Introdução à Magia</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link"
+               href="elementos.html"
+               >
+              <span class="toc-num" aria-hidden="true">02</span>
+              <span class="toc-text">
+                <span class="toc-title">Os Nove Elementos</span>
+              </span>
+            </a>
+          </li>
+          
+          <li>
+            <a class="toc-link is-active"
+               href="criandomagias.html"
+               aria-current="page">
+              <span class="toc-num" aria-hidden="true">03</span>
+              <span class="toc-text">
+                <span class="toc-title">Criando Magias</span>
+              </span>
+            </a>
+          </li>
+          
+        </ol>
+      </nav>
+
+      <a class="sidebar-back" href="../../index.html?tomo=magias">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5"/><path d="M10.5 6L4.5 12l6 6"/><path d="M20 12l-2.2-1.8v3.6z" fill="currentColor" stroke="none"/></svg> Voltar à estante
+      </a>
+
+      <button type="button" class="sidebar-close" id="tocClose" aria-label="Fechar índice">
+        <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </aside>
+
+    <main class="reader-main" id="conteudo">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="../../index.html">Estante</a>
+        <span aria-hidden="true">/</span>
+        <span>Grimório de Magias</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Criando Magias</span>
+      </nav>
+
+      <article class="reading-sheet parchment" id="readingSheet"
+               data-book="magias"
+               data-chapter="criandomagias"
+               data-prev-url="elementos.html"
+               data-next-url="">
+        <header class="chapter-head">
+          <p class="chapter-kicker">
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span>Capítulo 03</span>
+            <span class="kicker-line" aria-hidden="true"></span>
+          </p>
+          <h1 class="chapter-title">Criando Magias</h1>
+          <div class="chapter-meta">
+            <span>1577 palavras</span>
+          </div>
+        </header>
+
+        
+
+        
+
+        <div class="prose" id="chapterContent">
+          <h1 id="criando-magias">Criando Magias</h1>
+<h2 id="modificadores-de-custo">Modificadores de Custo</h2>
+<p>Nesta seção você conhecerá as regras de construção das magias. Antes de começar, porém, é importante entender como funcionam os <strong>modificadores de custo</strong>.</p>
+<p>Primeiro, vamos relembrar a tabela de níveis e custos base das magias:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Dado</th>
+<th>Dado médio (custo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>D4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>D6</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D10</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D12</td>
+<td>6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>D20</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Essa tabela representa o <strong>custo base</strong> de uma magia, ou seja, o valor antes da aplicação de qualquer modificador.</p>
+<p>Os modificadores <strong>não são somados diretamente ao custo</strong>, mas sim interpretados como uma <strong>porcentagem de aumento sobre o custo base</strong> da magia.</p>
+<p>Por exemplo, um modificador de <strong>1,8</strong> representa um aumento de <strong>80%</strong> sobre o custo base. Da mesma forma:</p>
+<ul>
+<li><strong>1,1</strong> → +10%</li>
+<li><strong>1,3</strong> → +30%</li>
+<li><strong>1,5</strong> → +50%</li>
+<li><strong>2,0</strong> → +100%</li>
+</ul>
+<p>Após calcular esse aumento, o valor obtido é somado ao custo base da magia.</p>
+<h3 id="exemplo">Exemplo</h3>
+<p>Uma magia de <strong>nível 5</strong> possui custo base <strong>6</strong>. Suponha que ela receba um modificador de <strong>1,8</strong>.</p>
+<ol>
+<li>
+<p>Calcule o aumento:</p>
+<p><strong>6 × (1,8 − 1) = 4,8</strong></p>
+</li>
+<li>
+<p>Some esse valor ao custo base:</p>
+<p><strong>6 + 4,8 = 10,8</strong></p>
+</li>
+<li>
+<p>Arredonde o resultado para o número inteiro mais próximo:</p>
+<p><strong>11 de mana</strong></p>
+</li>
+</ol>
+<p>Em outras palavras, sempre que uma magia possuir um modificador, ele será convertido em um percentual aplicado <strong>apenas sobre o custo base</strong>, e o resultado será adicionado ao custo final da magia.</p>
+<h2 id="projetil">Projétil</h2>
+<p>A mais conhecida das escolas de magias, a que todos pensam quando imaginam um mago tradicional.</p>
+<p>Os projéteis são magias que são conjuradas a fim de atingir um alvo, podendo causar dano instantâneo ou misturadas com encantamentos para que cause dano com o passar do tempo.</p>
+<h3 id="distancia">Distância</h3>
+<p>A distancia que a magia pode alcançar o alvo pode variar o custo da magia, podendo alterar o quão longe aquele projétil pode acertar.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Distância</th>
+<th>Modificador de Custo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corpo a corpo/Ao contato</td>
+<td>Nulo</td>
+</tr>
+<tr>
+<td>Curto</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>Médio</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>Distante</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Horizonte</td>
+<td>3.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Magias que podem “alcançar o horizonte” não entram nessa demonstração pois elas podem acertar “qualquer alvo de qualquer lugar”</p>
+<h3 id="area-de-impacto">Área de impacto</h3>
+<p>Uma magia lançada pode ser tão grande que atinge vários alvos, para fins de jogo, seguiremos o mesmo padrão das áreas de distâncias, a diferença é que a magia terá seu impacto no centro, onde seria a “posição do personagem”.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Modificador de Custo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Um alvo</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Pequena</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Média</td>
+<td>1.8</td>
+</tr>
+<tr>
+<td>Grande</td>
+<td>2.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Área de ação da magia" src="areas.png" /></p>
+<h3 id="dano">Dano</h3>
+<p>Aqui seguiremos as tabelas de dados normal das magias, com base no nível da magia, ela utilizará um dado diferente, assim causando dano diferente.</p>
+<h2 id="encantamento">Encantamento</h2>
+<p>A mais versátil das magias, podendo ser aplicadas ao conjurador ou a outras entidades no ambiente.</p>
+<h3 id="tempo">Tempo</h3>
+<p>Essas magias são feitas para durarem uma certa quantidade de turnos a depender da necessidade do conjurador.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instantânea</td>
+<td>Custo do dado</td>
+</tr>
+<tr>
+<td>Longo</td>
+<td>Custo do dado + mod do efeito</td>
+</tr>
+<tr>
+<td>Persistente</td>
+<td>Redução da mana por turno para manter o efeito</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="efeito">Efeito</h3>
+<p>Cada efeito pode ter impactos diferentes, assim como as áreas de impacto, podem modificar o custo da magia.</p>
+<p>Todos os efeitos são estritamente obrigatórios a atribuição de dados para a quantidade que ele causará daquele efeito, sendo rolado sempre que for causar aquele efeito.</p>
+<h3 id="buffs">Buffs</h3>
+<p>Efeitos que podem entregar efeitos positivos para seus aliados (ou inimigos se for trocar de lado).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Buff</th>
+<th>Custo adicional por dado</th>
+<th>Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regeneração de Vida</td>
+<td>1.2</td>
+<td>Curto</td>
+</tr>
+<tr>
+<td>Roubo de Vida</td>
+<td>1.4</td>
+<td>Ao contato</td>
+</tr>
+<tr>
+<td><strong>Escudo</strong> (vida temporária)</td>
+<td>1.2</td>
+<td>Curto</td>
+</tr>
+<tr>
+<td>Aumento de Ataque</td>
+<td>1.5</td>
+<td>Curto</td>
+</tr>
+<tr>
+<td>Aumento de Defesa</td>
+<td>1.8</td>
+<td>Curto</td>
+</tr>
+<tr>
+<td><strong>Esquiva</strong></td>
+<td>1.8</td>
+<td>Curto</td>
+</tr>
+<tr>
+<td>Purificação</td>
+<td>2</td>
+<td>Ao contato</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="debuffs">Debuffs</h3>
+<p>Efeitos negativos que podem ser aplicados aos inimigos.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Debuff</th>
+<th>Custo adicional por dado</th>
+<th>Alcance sugerido</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atordoamento</td>
+<td>2.8</td>
+<td>Curto</td>
+<td>Não pode agir.</td>
+</tr>
+<tr>
+<td>Congelamento</td>
+<td>2.6</td>
+<td>Curto</td>
+<td>Não pode se mover nem falar.</td>
+</tr>
+<tr>
+<td>Enraizamento</td>
+<td>1.5</td>
+<td>Curto</td>
+<td>Não pode se mover.</td>
+</tr>
+<tr>
+<td>Silêncio</td>
+<td>1.8</td>
+<td>Curto</td>
+<td>Não pode usar magia.</td>
+</tr>
+<tr>
+<td>Desarme</td>
+<td>1.8</td>
+<td>Curto</td>
+<td>Não pode usar armas</td>
+</tr>
+<tr>
+<td>Sono</td>
+<td>2.8</td>
+<td>Curto</td>
+<td>Incapacitado até sofrer dano.</td>
+</tr>
+<tr>
+<td>Medo</td>
+<td>2.2</td>
+<td>Curto</td>
+<td>Foge automaticamente.</td>
+</tr>
+<tr>
+<td>Provocação</td>
+<td>1.7</td>
+<td>Curto</td>
+<td>Obrigado a atacar um alvo.</td>
+</tr>
+<tr>
+<td>Confusão</td>
+<td>2.6</td>
+<td>Curto</td>
+<td>Ações aleatórias.</td>
+</tr>
+<tr>
+<td>Paralisia</td>
+<td>3.0</td>
+<td>Curto</td>
+<td>Chance de perder o turno</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="confusoes">Confusões</h2>
+<p>Para uma gerar uma facilidade na hora da narrativa, temos essa tabela para ajudar o narrador ou o player a ver o que acontecerá com seu personagem.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>1</th>
+<th><strong>Ataque às Cegas:</strong> Ataca a criatura mais próxima, independentemente de ser aliada ou inimiga.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td><strong>Instinto de Fuga:</strong> Utiliza seu movimento para se afastar o máximo possível de todas as criaturas.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Fogo Amigo:</strong> Confunde um aliado com um inimigo e tenta atacá-lo.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Paralisia Mental:</strong> Fica imóvel tentando compreender o que está acontecendo. Não realiza nenhuma ação neste turno.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Defesa Desnecessária:</strong> Assume uma postura defensiva e não realiza ataques ou conjurações neste turno.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Agressividade Incontrolável:</strong> Deve atacar a criatura inimiga mais próxima, utilizando a primeira habilidade ofensiva disponível.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Ajuda Equivocada:</strong> Tenta auxiliar a criatura mais próxima, mesmo que ela seja um inimigo.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Desorientação:</strong> Move-se em uma direção aleatória, sem conseguir distinguir aliados de inimigos.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Desperdício de Energia:</strong> Conjura uma magia ou utiliza uma habilidade aleatória disponível, sem considerar sua utilidade ou alvo.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Contradição:</strong> Realiza uma ação oposta à sua intenção original. Se pretendia atacar, tenta se defender; se pretendia fugir, avança; se pretendia proteger alguém, afasta-se.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="campos">Campos</h2>
+<p>Vamos dispensar apresentações, pois se encantamentos são aplicados a entidades, os campos são aplicados aos ambientes, podendo oferecer as mesmas qualidades de encantamentos, podendo ou não afetar o conjurador.</p>
+<h3 id="tempo_1">Tempo</h3>
+<p>Diferentemente do encantamento, os Campos não podem ser conjurados de forma instantânea e por conta de se assemelharem com cúpulas que se estendem por grandes áreas, se tornam inviáveis serem mantidos de forma cronica.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longo</td>
+<td>Custo do dado + mod do efeito</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fora essas características diferentes, se assemelham em tudo com os encantamentos.</p>
+<hr />
+<h1 id="evocacao">Evocação</h1>
+<p>A mais complexa das escolas de magia, responsável por trazer criaturas temporárias ao campo de batalha.</p>
+<p>Uma criatura evocada luta ao lado do conjurador durante um período limitado, podendo receber ordens simples e agir de acordo com sua natureza.</p>
+<p>Toda evocação possui seis características principais:</p>
+<ul>
+<li>Nível</li>
+<li>Tamanho</li>
+<li>Tempo</li>
+<li>Distância</li>
+<li>Mana</li>
+<li>Armas</li>
+</ul>
+<hr />
+<h2 id="nivel">Nível</h2>
+<p>O custo base da criatura será relacionado ao seu nível, basicamente quanto mais alto o nível, mais atributos ela terá, podendo uma invocação ter mais atributos do que um jogador.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Quantidade de Atributos para distribuir</th>
+<th>Equivalencia (em atributos)</th>
+<th>Custo base de mana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>Player de nível 1</td>
+<td>30</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>Player de nível 3</td>
+<td>40</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>Player de nível 6</td>
+<td>50</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>Player de nível 9</td>
+<td>60</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>Player de nível 12</td>
+<td>70</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>Player de nível 15</td>
+<td>80</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1</td>
+<td>Player de nível 18</td>
+<td>90</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tamanho">Tamanho</h2>
+<p>Quanto maior a criatura evocada, maior será o custo necessário para manter sua existência.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tamanho</th>
+<th>Modificador de Custo</th>
+<th>Exemplos</th>
+<th>Dado da Criatura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Miúdo</td>
+<td>0</td>
+<td>Rato, Corvo, Cobra, Aranha</td>
+<td>d4</td>
+</tr>
+<tr>
+<td>Pequeno</td>
+<td>1.2</td>
+<td>Lobo, Cachorro, Goblin, Esqueleto</td>
+<td>d6</td>
+</tr>
+<tr>
+<td>Médio</td>
+<td>1.6</td>
+<td>Urso, Tigre, Humano, Elemental</td>
+<td>d8</td>
+</tr>
+<tr>
+<td>Grande</td>
+<td>2.5</td>
+<td>Troll, Rinoceronte, Grifo</td>
+<td>d10</td>
+</tr>
+<tr>
+<td>Enorme</td>
+<td>4.0</td>
+<td>Gigante, Hidra, Elefante</td>
+<td>d12</td>
+</tr>
+<tr>
+<td>Colossal</td>
+<td>6.0</td>
+<td>Dragão, Kraken, Titã</td>
+<td>d20</td>
+</tr>
+</tbody>
+</table></div>
+<p>O tamanho influencia apenas o custo da evocação e o espaço ocupado pela criatura no campo de batalha.</p>
+<p>Os atributos continuam sendo definidos pelo conjurador.</p>
+<hr />
+<h2 id="tempo_2">Tempo</h2>
+<p>Assim como outras escolas de magia, as Evocações podem permanecer por diferentes períodos.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instantânea</td>
+<td>Custo da criatura</td>
+</tr>
+<tr>
+<td>Persistente</td>
+<td>Redução contínua de mana para manter a criatura</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uma evocação instantânea representa criaturas que surgem e ocupam o espaço de uma cena, já evocações longas, permanecem ate quando seu criador quiser, tendo detrimento fixo na mana do invocador.</p>
+<hr />
+<h2 id="distancia_1">Distância</h2>
+<p>Define onde a criatura aparecerá.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Distância</th>
+<th>Modificador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ao contato</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Curto</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>Médio</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>Distante</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Horizonte</td>
+<td>2.0</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="distribuicao-de-atributos">Distribuição de atributos</h2>
+<p>Ao conjurar uma criatura, os dados da magia são distribuídos entre seus atributos que são iguais aos dos players, a criatura vai causar ataques, defender, e ter sua vida calculada igual um &ldquo;player&rdquo;.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Função</th>
+<th>Claculo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vida</td>
+<td>Quantidade de vida da criatura</td>
+<td>Dado da critura x nível</td>
+</tr>
+<tr>
+<td>Ataque</td>
+<td>Dano causado</td>
+<td>Força + dado da criatura</td>
+</tr>
+<tr>
+<td>Defesa</td>
+<td>Resistência a ataques</td>
+<td>10 + const</td>
+</tr>
+<tr>
+<td>Deslocamento</td>
+<td>Distância percorrida por turno</td>
+<td>tamanho</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para calcular a vida da sua evocação, ela precisará do dado médio (para não ser necessário calcular sempre).</p>
+<p>Dessa forma, duas criaturas do mesmo tamanho podem possuir funções completamente diferentes.</p>
+<h2 id="inteligencia">Inteligência</h2>
+<p>Nem todas as criaturas possuem o mesmo grau de autonomia.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Inteligência</th>
+<th>Modificador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instintiva</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Treinada</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>Inteligente</td>
+<td>1.8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="instintiva">Instintiva</h3>
+<p>Executa apenas ordens simples.</p>
+<p>Exemplos:</p>
+<ul>
+<li>Atacar.</li>
+<li>Defender.</li>
+<li>Perseguir.</li>
+<li>Fugir.</li>
+</ul>
+<h3 id="treinada">Treinada</h3>
+<p>Consegue interpretar ordens um pouco mais complexas.</p>
+<p>Exemplos:</p>
+<ul>
+<li>Defender um aliado específico.</li>
+<li>Patrulhar uma área.</li>
+<li>Escolher entre dois alvos.</li>
+</ul>
+<h3 id="inteligente">Inteligente</h3>
+<p>Possui capacidade de tomar decisões próprias.</p>
+<p>Pode:</p>
+<ul>
+<li>escolher prioridades;</li>
+<li>utilizar habilidades especiais;</li>
+<li>proteger aliados;</li>
+<li>recuar;</li>
+<li>cooperar com outras criaturas.</li>
+</ul>
+<hr />
+<h2 id="mana">Mana</h2>
+<p>Cada criatura pode receber mana de seu evocador para permanecer com ela, esse recurso fica armazenado com ela para que ele possa castar magias das quais seu evocador permitir.</p>
+<p>As magias só precisam estar descritas previamente dentro da ficha da criatura.</p>
+<hr />
+<h2 id="armas">Armas</h2>
+<p>Toda arma tem um dado base de dano, esse dado base segue o custo padrão dos dados de outras magias, sendo assim, se quero invocar um guerreiro com uma espada que da 2d12 de dano, essa evocação vai custar 12 de mana a mais para entregar essa arma para ele.</p>
+<hr />
+<h2 id="consideracoes">Considerações</h2>
+<p>As criaturas evocadas podem receber <strong>Encantamentos</strong> normalmente e também ser afetadas por <strong>Campos</strong>, exatamente como qualquer outra criatura presente em combate.</p>
+        </div>
+
+        <footer class="chapter-end" aria-hidden="true">
+          <span></span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg><span></span>
+        </footer>
+      </article>
+
+      <nav class="chapter-nav" aria-label="Navegação entre capítulos">
+        
+        <a class="chapter-nav-link chapter-nav-link--prev" href="elementos.html" rel="prev">
+          <span class="chapter-nav-dir"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg> Capítulo anterior</span>
+          <span class="chapter-nav-title">Os Nove Elementos</span>
+        </a>
+        
+
+        
+        <a class="chapter-nav-link chapter-nav-link--next chapter-nav-link--finish" href="../../index.html?tomo=magias">
+          <span class="chapter-nav-dir">Fim do tomo <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.1 7.1 7.1 2.1-7.1 2.1L12 21.2l-2.1-7.1L2.8 12l7.1-2.1z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="chapter-nav-title">Voltar à estante</span>
+        </a>
+        
+      </nav>
+
+      <p class="reader-colophon">Grimório de Magias · Highest Tale</p>
+    </main>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>
+    <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</div>
+
+
+  <noscript>
+    <div class="noscript-note">Ative o JavaScript para ver os livros em 3D e navegar pela estante. Sem ele, você ainda pode abrir cada tomo diretamente.</div>
+  </noscript>
+
+  <script src="../../static/js/navigation.js" defer></script>
+  
+</body>
+</html>
